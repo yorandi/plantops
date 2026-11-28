@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { t } from '@/lib/i18n';
 import { router } from '@inertiajs/react';
 import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
@@ -11,7 +12,7 @@ interface ConfirmDeleteProps {
     label?: string;
 }
 
-export default function ConfirmDelete({ url, title, description, label = 'Delete' }: ConfirmDeleteProps) {
+export default function ConfirmDelete({ url, title, description, label = t('Delete') }: ConfirmDeleteProps) {
     const [processing, setProcessing] = useState(false);
 
     const destroy = () => {
@@ -34,7 +35,7 @@ export default function ConfirmDelete({ url, title, description, label = 'Delete
                 <DialogDescription>{description}</DialogDescription>
                 <DialogFooter>
                     <DialogClose asChild>
-                        <Button variant="secondary">Cancel</Button>
+                        <Button variant="secondary">{t('Cancel')}</Button>
                     </DialogClose>
                     <Button variant="destructive" disabled={processing} onClick={destroy}>
                         {label}

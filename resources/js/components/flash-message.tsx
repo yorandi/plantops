@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import { type SharedData } from '@/types';
 import { usePage } from '@inertiajs/react';
 import { CheckCircle2, CircleAlert, X } from 'lucide-react';
@@ -30,7 +31,7 @@ export default function FlashMessage() {
         >
             {isError ? <CircleAlert className="mt-0.5 size-4 shrink-0" /> : <CheckCircle2 className="mt-0.5 size-4 shrink-0" />}
             <p className="flex-1">{message}</p>
-            <button type="button" onClick={() => setVisible(false)} className="opacity-60 hover:opacity-100" aria-label="Dismiss">
+            <button type="button" onClick={() => setVisible(false)} className="opacity-60 hover:opacity-100" aria-label={t('Dismiss')}>
                 <X className="size-4" />
             </button>
         </div>

@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import {
     labelFor,
@@ -27,7 +28,7 @@ export function MachineStatusBadge({ status, className }: { status: MachineStatu
     return (
         <span className={cn(base, machineColors[status], className)}>
             <span className={cn('size-1.5 rounded-full', machineDots[status])} />
-            {labelFor(machineStatusOptions, status)}
+            {t(labelFor(machineStatusOptions, status))}
         </span>
     );
 }
@@ -39,7 +40,7 @@ const workOrderColors: Record<WorkOrderStatus, string> = {
 };
 
 export function WorkOrderStatusBadge({ status, className }: { status: WorkOrderStatus; className?: string }) {
-    return <span className={cn(base, workOrderColors[status], className)}>{labelFor(workOrderStatusOptions, status)}</span>;
+    return <span className={cn(base, workOrderColors[status], className)}>{t(labelFor(workOrderStatusOptions, status))}</span>;
 }
 
 const priorityColors: Record<WorkOrderPriority, string> = {
@@ -50,5 +51,5 @@ const priorityColors: Record<WorkOrderPriority, string> = {
 };
 
 export function PriorityBadge({ priority, className }: { priority: WorkOrderPriority; className?: string }) {
-    return <span className={cn(base, priorityColors[priority], className)}>{labelFor(priorityOptions, priority)}</span>;
+    return <span className={cn(base, priorityColors[priority], className)}>{t(labelFor(priorityOptions, priority))}</span>;
 }

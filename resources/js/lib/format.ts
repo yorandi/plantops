@@ -1,11 +1,16 @@
-const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-const dateTimeFormatter = new Intl.DateTimeFormat('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-});
+import { getLocale } from '@/lib/i18n';
+
+const intlLocale = () => (getLocale() === 'id' ? 'id-ID' : 'en-GB');
+
+const dateFormatter = () => new Intl.DateTimeFormat(intlLocale(), { day: '2-digit', month: 'short', year: 'numeric' });
+const dateTimeFormatter = () =>
+    new Intl.DateTimeFormat(intlLocale(), {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+    });
 
 /**
  * Dates without time ("2026-11-28" or a midnight timestamp) are read as
@@ -18,24 +23,25 @@ function parseDate(value: string): Date {
 }
 
 export function formatDate(value: string | null | undefined): string {
-    return value ? dateFormatter.format(parseDate(value)) : '-';
+    return value ? dateFormatter().format(parseDate(value)) : '-';
 }
 
 export function formatDateTime(value: string | null | undefined): string {
-    return value ? dateTimeFormatter.format(new Date(value)) : '-';
+    return value ? dateTimeFormatter().format(new Date(value)) : '-';
 }
 
-/** 135 -> "2h 15m" */
+/** 135 -> "2h 15m" (Indonesian: "2j 15m", days "1h" = hari). */
 export function formatDuration(minutes: number): string {
+    const [d, h, m] = getLocale() === 'id' ? ['h', 'j', 'm'] : ['d', 'h', 'm'];
     const total = Math.round(minutes);
-    if (total < 60) return `${total}m`;
+    if (total < 60) return `${total}${m}`;
 
     const days = Math.floor(total / 1440);
     const hours = Math.floor((total % 1440) / 60);
     const mins = total % 60;
 
-    if (days > 0) return `${days}d ${hours}h`;
-    return mins ? `${hours}h ${mins}m` : `${hours}h`;
+    if (days > 0) return `${days}${d} ${hours}${h}`;
+    return mins ? `${hours}${h} ${mins}${m}` : `${hours}${h}`;
 }
 
 /** Date input value ("YYYY-MM-DD") from an API date. */

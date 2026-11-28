@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { toDateInput } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { priorityOptions, type MachineSummary, type PreventiveSchedule, type UserSummary, type WorkOrderPriority } from '@/types/plantops';
 import { Link, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
@@ -41,32 +42,38 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
     return (
         <form onSubmit={submit} className="max-w-2xl space-y-6">
             <div className="grid gap-2">
-                <Label htmlFor="machine_id">Machine</Label>
+                <Label htmlFor="machine_id">{t('Machine')}</Label>
                 <SelectField
                     id="machine_id"
                     value={data.machine_id}
                     onChange={(v) => setData('machine_id', v)}
                     options={machines.map((m) => ({ value: String(m.id), label: `${m.code} · ${m.name}` }))}
-                    placeholder="Select a machine"
+                    placeholder={t('Select a machine')}
                 />
                 <InputError message={errors.machine_id} />
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="title">Task</Label>
-                <Input id="title" value={data.title} onChange={(e) => setData('title', e.target.value)} placeholder="Replace air filter" required />
+                <Label htmlFor="title">{t('Task')}</Label>
+                <Input
+                    id="title"
+                    value={data.title}
+                    onChange={(e) => setData('title', e.target.value)}
+                    placeholder={t('Replace air filter')}
+                    required
+                />
                 <InputError message={errors.title} />
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="description">Checklist / instructions</Label>
+                <Label htmlFor="description">{t('Checklist / instructions')}</Label>
                 <Textarea id="description" value={data.description} onChange={(e) => setData('description', e.target.value)} rows={3} />
                 <InputError message={errors.description} />
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                    <Label htmlFor="interval_days">Every (days)</Label>
+                    <Label htmlFor="interval_days">{t('Every (days)')}</Label>
                     <Input
                         id="interval_days"
                         type="number"
@@ -78,7 +85,7 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
                     <InputError message={errors.interval_days} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="next_due_date">Next due date</Label>
+                    <Label htmlFor="next_due_date">{t('Next due date')}</Label>
                     <Input
                         id="next_due_date"
                         type="date"
@@ -89,18 +96,18 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
                     <InputError message={errors.next_due_date} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="assigned_to">Default technician</Label>
+                    <Label htmlFor="assigned_to">{t('Default technician')}</Label>
                     <SelectField
                         id="assigned_to"
                         value={data.assigned_to}
                         onChange={(v) => setData('assigned_to', v)}
                         options={technicians.map((t) => ({ value: String(t.id), label: t.name }))}
-                        emptyLabel="Unassigned"
+                        emptyLabel={t('Unassigned')}
                     />
                     <InputError message={errors.assigned_to} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="priority">Priority</Label>
+                    <Label htmlFor="priority">{t('Priority')}</Label>
                     <SelectField
                         id="priority"
                         value={data.priority}
@@ -113,13 +120,13 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
 
             <div className="flex items-center gap-3">
                 <Checkbox id="is_active" checked={data.is_active} onCheckedChange={(checked) => setData('is_active', checked === true)} />
-                <Label htmlFor="is_active">Active (generate work orders automatically)</Label>
+                <Label htmlFor="is_active">{t('Active (generate work orders automatically)')}</Label>
             </div>
 
             <div className="flex items-center gap-3">
-                <Button disabled={processing}>{schedule ? 'Save changes' : 'Add schedule'}</Button>
+                <Button disabled={processing}>{schedule ? t('Save changes') : t('Add schedule')}</Button>
                 <Button variant="ghost" asChild>
-                    <Link href={route('preventive-schedules.index')}>Cancel</Link>
+                    <Link href={route('preventive-schedules.index')}>{t('Cancel')}</Link>
                 </Button>
             </div>
         </form>

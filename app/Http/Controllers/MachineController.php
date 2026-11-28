@@ -46,7 +46,7 @@ class MachineController extends Controller
     {
         $machine = Machine::create($request->validated());
 
-        return to_route('machines.show', $machine)->with('success', "Machine {$machine->code} added.");
+        return to_route('machines.show', $machine)->with('success', __('Machine :code added.', ['code' => $machine->code]));
     }
 
     public function show(Request $request, Machine $machine): Response
@@ -94,7 +94,7 @@ class MachineController extends Controller
     {
         $machine->update($request->validated());
 
-        return to_route('machines.show', $machine)->with('success', "Machine {$machine->code} updated.");
+        return to_route('machines.show', $machine)->with('success', __('Machine :code updated.', ['code' => $machine->code]));
     }
 
     public function destroy(Machine $machine): RedirectResponse
@@ -103,6 +103,6 @@ class MachineController extends Controller
 
         $machine->delete();
 
-        return to_route('machines.index')->with('success', "Machine {$machine->code} deleted.");
+        return to_route('machines.index')->with('success', __('Machine :code deleted.', ['code' => $machine->code]));
     }
 }

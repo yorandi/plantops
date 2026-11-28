@@ -1,3 +1,4 @@
+import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { type Paginated } from '@/types/plantops';
 import { Link } from '@inertiajs/react';
@@ -8,7 +9,7 @@ export default function Pagination<T>({ paginator, noun }: { paginator: Paginate
     return (
         <div className="flex flex-col items-center justify-between gap-3 text-sm sm:flex-row">
             <p className="text-muted-foreground">
-                Showing {paginator.from}-{paginator.to} of {paginator.total} {noun}
+                {t('Showing :from-:to of :total :noun', { from: paginator.from ?? 0, to: paginator.to ?? 0, total: paginator.total, noun })}
             </p>
             {paginator.last_page > 1 && (
                 <nav className="flex flex-wrap gap-1">

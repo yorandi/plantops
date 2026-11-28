@@ -10,6 +10,8 @@ Built as a portfolio project with factories and shipyards in mind (SMT lines, in
 - **Work orders**: corrective or preventive, priority, assigned technician, due date, notes. Status moves `open → in progress → done` (with a step back and a reopen). Every change is stored with who made it, when, and an optional comment. A technician can bring the machine back to *running* in the same step.
 - **Preventive maintenance**: recurring tasks per machine (every N days). `plantops:generate-preventive` runs hourly, opens a work order for each due task and moves the schedule to its next date. It is idempotent, skips missed cycles, and never stacks a new work order on an unfinished one.
 - **Dashboard**: machines stopped now (with the work order handling each one), overdue work orders, downtime per machine over the last 30 days split into unplanned vs planned, plant availability, and preventive tasks due this week.
+- **English & Bahasa Indonesia**: EN / ID switch in the header (stored in a cookie), covering the UI, flash messages and validation errors.
+- **Light & dark mode**: theme toggle in the header, or follow the system setting.
 - **Roles** (policies):
   - **Admin**: everything, including deleting machines.
   - **Supervisor**: manages machines, work orders and preventive schedules.

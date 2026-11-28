@@ -3,6 +3,7 @@ import { PriorityBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate, formatDateTime, toDateInput } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
 import { type PreventiveSchedule } from '@/types/plantops';
@@ -25,10 +26,10 @@ function daysUntil(date: string): number {
 }
 
 function DueLabel({ schedule }: { schedule: PreventiveSchedule }) {
-    if (!schedule.is_active) return <span className="text-muted-foreground">Paused</span>;
+    if (!schedule.is_active) return <span className="text-muted-foreground">{t('Paused')}</span>;
 
     const days = daysUntil(schedule.next_due_date);
-    const text = days < 0 ? `${-days} day(s) overdue` : days === 0 ? 'Due today' : `in ${days} day(s)`;
+    const text = days < 0 ? t(':days day(s) overdue', { days: -days }) : days === 0 ? t('Due today') : t('in :days day(s)', { days });
 
     return (
         <span className={cn(days <= 0 ? 'font-medium text-red-600 dark:text-red-400' : days <= 3 ? 'text-amber-600 dark:text-amber-400' : '')}>
@@ -52,26 +53,27 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Preventive maintenance" />
+            <Head title={t('Preventive maintenance')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
                     icon={<CalendarClock />}
                     tone="indigo"
-                    title="Preventive maintenance"
-                    description="Recurring tasks per machine. The scheduler checks every hour and opens a work order when a task is due."
+                    title={t('Preventive maintenance')}
+                    description={t('Recurring tasks per machine. The scheduler checks every hour and opens a work order when a task is due.')}
                     actions={
                         <>
                             {can.manage && (
                                 <Button variant="outline" onClick={generate} disabled={running}>
                                     <Play />
-                                    Generate due work orders{dueCount > 0 ? ` (${dueCount})` : ''}
+                                    {t('Generate due work orders')}
+                                    {dueCount > 0 ? ` (${dueCount})` : ''}
                                 </Button>
                             )}
                             {can.create && (
                                 <Button asChild>
                                     <Link href={route('preventive-schedules.create')}>
                                         <Plus />
-                                        Add schedule
+                                        {t('Add schedule')}
                                     </Link>
                                 </Button>
                             )}
@@ -83,12 +85,12 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
                     <table className="w-full text-sm">
                         <thead className="bg-muted/50 text-muted-foreground text-left">
                             <tr>
-                                <th className="px-4 py-3 font-medium">Task</th>
-                                <th className="px-4 py-3 font-medium">Machine</th>
-                                <th className="px-4 py-3 font-medium">Interval</th>
-                                <th className="px-4 py-3 font-medium">Technician</th>
-                                <th className="px-4 py-3 font-medium">Next due</th>
-                                <th className="px-4 py-3 font-medium">Last generated</th>
+                                <th className="px-4 py-3 font-medium">{t('Task')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Machine')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Interval')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Technician')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Next due')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Last generated')}</th>
                                 {can.create && <th className="px-4 py-3" />}
                             </tr>
                         </thead>
@@ -107,8 +109,8 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
                                             </Link>
                                         )}
                                     </td>
-                                    <td className="px-4 py-3 whitespace-nowrap">Every {s.interval_days} days</td>
-                                    <td className="text-muted-foreground px-4 py-3">{s.assignee?.name ?? 'Unassigned'}</td>
+                                    <td className="px-4 py-3 whitespace-nowrap">{t('Every :days days', { days: s.interval_days })}</td>
+                                    <td className="text-muted-foreground px-4 py-3">{s.assignee?.name ?? t('Unassigned')}</td>
                                     <td className="px-4 py-3 whitespace-nowrap">
                                         <DueLabel schedule={s} />
                                     </td>
@@ -118,7 +120,7 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
                                             <Button variant="ghost" size="sm" asChild>
                                                 <Link href={route('preventive-schedules.edit', s.id)}>
                                                     <Pencil />
-                                                    Edit
+                                                    {t('Edit')}
                                                 </Link>
                                             </Button>
                                         </td>
@@ -128,7 +130,7 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
                             {schedules.length === 0 && (
                                 <tr>
                                     <td colSpan={7} className="text-muted-foreground px-4 py-10 text-center">
-                                        No preventive schedules yet.
+                                        {t('No preventive schedules yet.')}
                                     </td>
                                 </tr>
                             )}

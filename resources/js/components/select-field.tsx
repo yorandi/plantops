@@ -1,4 +1,5 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { t } from '@/lib/i18n';
 import { type Option } from '@/types/plantops';
 
 const NONE = '__none__';
@@ -28,7 +29,7 @@ export default function SelectField({ id, value, onChange, options, placeholder,
                 {emptyLabel && <SelectItem value={NONE}>{emptyLabel}</SelectItem>}
                 {options.map((option) => (
                     <SelectItem key={option.value} value={option.value}>
-                        {option.label}
+                        {t(option.label)}
                     </SelectItem>
                 ))}
             </SelectContent>

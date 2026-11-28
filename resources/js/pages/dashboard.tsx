@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate, formatDuration } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import {
@@ -90,44 +91,48 @@ export default function Dashboard({
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Dashboard" />
+            <Head title={t('Dashboard')} />
             <div className="flex h-full flex-1 flex-col gap-6 p-4">
                 <WelcomeBanner name={auth.user.name} down={stats.down} overdue={stats.overdueWorkOrders} />
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard
-                        label="Machines running"
+                        label={t('Machines running')}
                         value={`${stats.running} / ${stats.machines}`}
                         icon={<Gauge />}
                         tone="emerald"
                         footnote={
                             <span className="flex flex-wrap gap-x-3">
-                                <span>{stats.down} down</span>
-                                <span>{stats.maintenance} in maintenance</span>
+                                <span>{t(':count down', { count: stats.down })}</span>
+                                <span>{t(':count in maintenance', { count: stats.maintenance })}</span>
                             </span>
                         }
                         href={route('machines.index')}
                     />
                     <StatCard
-                        label={`Availability, last ${windowDays} days`}
+                        label={t('Availability, last :days days', { days: windowDays })}
                         value={stats.availability === null ? '-' : `${stats.availability}%`}
                         icon={<CheckCircle2 />}
                         tone="teal"
-                        footnote={`${formatDuration(totalDowntimeMinutes)} total downtime`}
+                        footnote={t(':duration total downtime', { duration: formatDuration(totalDowntimeMinutes) })}
                     />
                     <StatCard
-                        label="Open work orders"
+                        label={t('Open work orders')}
                         value={stats.openWorkOrders}
                         icon={<ClipboardList />}
                         tone="violet"
-                        footnote={auth.user.role === 'technician' ? `${stats.myOpenWorkOrders} assigned to you` : 'Open and in progress'}
+                        footnote={
+                            auth.user.role === 'technician'
+                                ? t(':count assigned to you', { count: stats.myOpenWorkOrders })
+                                : t('Open and in progress')
+                        }
                         href={route('work-orders.index', auth.user.role === 'technician' ? { scope: 'mine' } : {})}
                     />
                     <StatCard
-                        label="Overdue work orders"
+                        label={t('Overdue work orders')}
                         value={stats.overdueWorkOrders}
                         icon={<AlertTriangle />}
-                        footnote="Past due date and not done"
+                        footnote={t('Past due date and not done')}
                         tone={stats.overdueWorkOrders > 0 ? 'red' : 'sky'}
                         href={route('work-orders.index', { scope: 'overdue' })}
                     />
@@ -137,13 +142,13 @@ export default function Dashboard({
                     <Card>
                         <CardHeader>
                             <CardHeading icon={<OctagonAlert />} tone="red">
-                                Machines stopped now
+                                {t('Machines stopped now')}
                             </CardHeading>
-                            <CardDescription>Down or under maintenance, with the work order handling it.</CardDescription>
+                            <CardDescription>{t('Down or under maintenance, with the work order handling it.')}</CardDescription>
                         </CardHeader>
                         <CardContent>
                             {stoppedMachines.length === 0 ? (
-                                <EmptyState>All machines are running.</EmptyState>
+                                <EmptyState>{t('All machines are running.')}</EmptyState>
                             ) : (
                                 <ul className="divide-y">
                                     {stoppedMachines.map((m) => (
@@ -165,7 +170,7 @@ export default function Dashboard({
                                                         {m.work_order.title}
                                                         <span className="text-muted-foreground">
                                                             {' '}
-                                                            · {m.work_order.assignee?.name ?? 'Unassigned'}
+                                                            · {m.work_order.assignee?.name ?? t('Unassigned')}
                                                         </span>
                                                     </Link>
                                                 ) : (
@@ -173,7 +178,7 @@ export default function Dashboard({
                                                         href={route('work-orders.create', { machine: m.id })}
                                                         className="mt-1 block text-sm text-red-600 hover:underline dark:text-red-400"
                                                     >
-                                                        No open work order. Create one
+                                                        {t('No open work order. Create one')}
                                                     </Link>
                                                 )}
                                             </div>
@@ -181,7 +186,7 @@ export default function Dashboard({
                                                 <p className="text-sm font-semibold tabular-nums">
                                                     {m.since ? formatDuration((now - new Date(m.since).getTime()) / 60000) : '-'}
                                                 </p>
-                                                <p className="text-muted-foreground text-xs">stopped for</p>
+                                                <p className="text-muted-foreground text-xs">{t('stopped for')}</p>
                                             </div>
                                         </li>
                                     ))}
@@ -193,13 +198,13 @@ export default function Dashboard({
                     <Card>
                         <CardHeader>
                             <CardHeading icon={<CalendarX2 />} tone="amber">
-                                Overdue work orders
+                                {t('Overdue work orders')}
                             </CardHeading>
-                            <CardDescription>Oldest due date first.</CardDescription>
+                            <CardDescription>{t('Oldest due date first.')}</CardDescription>
                         </CardHeader>
                         <CardContent>
                             {overdueWorkOrders.length === 0 ? (
-                                <EmptyState>Nothing is overdue.</EmptyState>
+                                <EmptyState>{t('Nothing is overdue.')}</EmptyState>
                             ) : (
                                 <ul className="divide-y">
                                     {overdueWorkOrders.map((wo) => (
@@ -210,7 +215,7 @@ export default function Dashboard({
                                                 </Link>
                                                 <p className="text-muted-foreground text-xs">
                                                     <span className="font-mono">{wo.number}</span> ·{' '}
-                                                    <span className="font-mono">{wo.machine?.code}</span> · {wo.assignee?.name ?? 'Unassigned'}
+                                                    <span className="font-mono">{wo.machine?.code}</span> · {wo.assignee?.name ?? t('Unassigned')}
                                                 </p>
                                                 <div className="mt-1 flex gap-1">
                                                     <PriorityBadge priority={wo.priority} />
@@ -219,7 +224,7 @@ export default function Dashboard({
                                             </div>
                                             <div className="shrink-0 text-right">
                                                 <p className="text-sm font-semibold text-red-600 dark:text-red-400">{formatDate(wo.due_date)}</p>
-                                                <p className="text-muted-foreground text-xs">due</p>
+                                                <p className="text-muted-foreground text-xs">{t('due')}</p>
                                             </div>
                                         </li>
                                     ))}
@@ -235,13 +240,13 @@ export default function Dashboard({
                     <Card>
                         <CardHeader>
                             <CardHeading icon={<CalendarClock />} tone="indigo">
-                                Preventive, next 7 days
+                                {t('Preventive, next 7 days')}
                             </CardHeading>
-                            <CardDescription>Work orders open automatically on the due date.</CardDescription>
+                            <CardDescription>{t('Work orders open automatically on the due date.')}</CardDescription>
                         </CardHeader>
                         <CardContent>
                             {upcomingPreventive.length === 0 ? (
-                                <EmptyState>No preventive tasks due this week.</EmptyState>
+                                <EmptyState>{t('No preventive tasks due this week.')}</EmptyState>
                             ) : (
                                 <ul className="divide-y">
                                     {upcomingPreventive.map((s) => (
@@ -249,7 +254,7 @@ export default function Dashboard({
                                             <div className="min-w-0">
                                                 <p className="text-sm font-medium">{s.title}</p>
                                                 <p className="text-muted-foreground text-xs">
-                                                    <span className="font-mono">{s.machine?.code}</span> · {s.assignee?.name ?? 'Unassigned'}
+                                                    <span className="font-mono">{s.machine?.code}</span> · {s.assignee?.name ?? t('Unassigned')}
                                                 </p>
                                             </div>
                                             <span className="text-muted-foreground flex shrink-0 items-center gap-1 text-xs">
@@ -261,7 +266,7 @@ export default function Dashboard({
                                 </ul>
                             )}
                             <Link href={route('preventive-schedules.index')} className="text-muted-foreground mt-3 block text-sm hover:underline">
-                                All schedules →
+                                {t('All schedules')} →
                             </Link>
                         </CardContent>
                     </Card>
@@ -332,17 +337,20 @@ function CardHeading({ icon, tone, children }: { icon: ReactNode; tone: ChipTone
 
 function greeting(): string {
     const hour = new Date().getHours();
-    if (hour < 11) return 'Good morning';
-    if (hour < 15) return 'Good afternoon';
-    if (hour < 19) return 'Good evening';
-    return 'Good night shift';
+    if (hour < 11) return t('Good morning');
+    if (hour < 15) return t('Good afternoon');
+    if (hour < 19) return t('Good evening');
+    return t('Good night shift');
 }
 
 function WelcomeBanner({ name, down, overdue }: { name: string; down: number; overdue: number }) {
     const summary =
         down === 0 && overdue === 0
-            ? 'Every machine is running and nothing is overdue.'
-            : [down > 0 && `${down} machine${down > 1 ? 's' : ''} down`, overdue > 0 && `${overdue} overdue work order${overdue > 1 ? 's' : ''}`]
+            ? t('Every machine is running and nothing is overdue.')
+            : [
+                  down > 0 && t(down > 1 ? ':count machines down' : ':count machine down', { count: down }),
+                  overdue > 0 && t(overdue > 1 ? ':count overdue work orders' : ':count overdue work order', { count: overdue }),
+              ]
                   .filter(Boolean)
                   .join(' · ');
 
@@ -360,13 +368,13 @@ function WelcomeBanner({ name, down, overdue }: { name: string; down: number; ov
                     <Button asChild className="bg-white text-teal-800 hover:bg-cyan-50">
                         <Link href={route('work-orders.create')}>
                             <Plus />
-                            Report problem
+                            {t('Report problem')}
                         </Link>
                     </Button>
                     <Button asChild variant="outline" className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white">
                         <Link href={route('preventive-schedules.index')}>
                             <CalendarClock />
-                            Preventive plan
+                            {t('Preventive plan')}
                         </Link>
                     </Button>
                 </div>
@@ -393,21 +401,21 @@ function DowntimeChart({ rows, windowDays }: { rows: DowntimeRow[]; windowDays: 
         <Card className="xl:col-span-2">
             <CardHeader>
                 <CardHeading icon={<BarChart3 />} tone="teal">
-                    Downtime per machine, last {windowDays} days
+                    {t('Downtime per machine, last :days days', { days: windowDays })}
                 </CardHeading>
-                <CardDescription>Top machines by hours stopped.</CardDescription>
+                <CardDescription>{t('Top machines by hours stopped.')}</CardDescription>
             </CardHeader>
             <CardContent>
                 {rows.length === 0 ? (
-                    <EmptyState>No downtime recorded in this period.</EmptyState>
+                    <EmptyState>{t('No downtime recorded in this period.')}</EmptyState>
                 ) : (
                     <>
                         <div className="text-muted-foreground mb-4 flex flex-wrap gap-4 text-xs">
                             <span className="flex items-center gap-1.5">
-                                <span className="size-2.5 rounded-sm bg-red-600 dark:bg-red-500" /> Unplanned (down)
+                                <span className="size-2.5 rounded-sm bg-red-600 dark:bg-red-500" /> {t('Unplanned (down)')}
                             </span>
                             <span className="flex items-center gap-1.5">
-                                <span className="size-2.5 rounded-sm bg-blue-600 dark:bg-blue-500" /> Planned (maintenance)
+                                <span className="size-2.5 rounded-sm bg-blue-600 dark:bg-blue-500" /> {t('Planned (maintenance)')}
                             </span>
                         </div>
                         <ul className="space-y-1">
@@ -449,15 +457,15 @@ function DowntimeChart({ rows, windowDays }: { rows: DowntimeRow[]; windowDays: 
                                                 {r.code} · {r.name}
                                             </p>
                                             <p className="flex justify-between">
-                                                <span className="text-muted-foreground">Unplanned</span>
+                                                <span className="text-muted-foreground">{t('Unplanned')}</span>
                                                 <span className="tabular-nums">{formatDuration(r.unplanned_minutes)}</span>
                                             </p>
                                             <p className="flex justify-between">
-                                                <span className="text-muted-foreground">Planned</span>
+                                                <span className="text-muted-foreground">{t('Planned')}</span>
                                                 <span className="tabular-nums">{formatDuration(r.planned_minutes)}</span>
                                             </p>
                                             <p className="flex justify-between">
-                                                <span className="text-muted-foreground">Stops</span>
+                                                <span className="text-muted-foreground">{t('Stops')}</span>
                                                 <span className="tabular-nums">{r.stops}</span>
                                             </p>
                                         </div>
@@ -466,13 +474,13 @@ function DowntimeChart({ rows, windowDays }: { rows: DowntimeRow[]; windowDays: 
                             ))}
                         </ul>
                         <table className="sr-only">
-                            <caption>Downtime per machine in minutes</caption>
+                            <caption>{t('Downtime per machine in minutes')}</caption>
                             <thead>
                                 <tr>
-                                    <th>Machine</th>
-                                    <th>Unplanned</th>
-                                    <th>Planned</th>
-                                    <th>Stops</th>
+                                    <th>{t('Machine')}</th>
+                                    <th>{t('Unplanned')}</th>
+                                    <th>{t('Planned')}</th>
+                                    <th>{t('Stops')}</th>
                                 </tr>
                             </thead>
                             <tbody>

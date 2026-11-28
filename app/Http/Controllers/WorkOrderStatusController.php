@@ -33,6 +33,6 @@ class WorkOrderStatusController extends Controller
             }
         });
 
-        return back()->with('success', "{$workOrder->number} is now {$to->label()}.");
+        return back()->with('success', __(':number is now :status.', ['number' => $workOrder->number, 'status' => __($to->label())]));
     }
 }

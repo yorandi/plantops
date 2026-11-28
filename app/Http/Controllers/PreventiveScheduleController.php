@@ -46,7 +46,7 @@ class PreventiveScheduleController extends Controller
     {
         PreventiveSchedule::create($request->validated());
 
-        return to_route('preventive-schedules.index')->with('success', 'Preventive schedule added.');
+        return to_route('preventive-schedules.index')->with('success', __('Preventive schedule added.'));
     }
 
     public function edit(PreventiveSchedule $preventiveSchedule): Response
@@ -63,7 +63,7 @@ class PreventiveScheduleController extends Controller
     {
         $preventiveSchedule->update($request->validated());
 
-        return to_route('preventive-schedules.index')->with('success', 'Preventive schedule updated.');
+        return to_route('preventive-schedules.index')->with('success', __('Preventive schedule updated.'));
     }
 
     public function destroy(PreventiveSchedule $preventiveSchedule): RedirectResponse
@@ -72,7 +72,7 @@ class PreventiveScheduleController extends Controller
 
         $preventiveSchedule->delete();
 
-        return to_route('preventive-schedules.index')->with('success', 'Preventive schedule deleted. Its past work orders are kept.');
+        return to_route('preventive-schedules.index')->with('success', __('Preventive schedule deleted. Its past work orders are kept.'));
     }
 
     /**
@@ -86,9 +86,11 @@ class PreventiveScheduleController extends Controller
         $created = count($result['created']);
         $skipped = count($result['skipped']);
 
-        $message = $created === 0 && $skipped === 0
-            ? 'Nothing is due right now.'
-            : "{$created} preventive work order(s) created".($skipped ? ", {$skipped} skipped because the previous one is still open." : '.');
+        $message = match (true) {
+            $created === 0 && $skipped === 0 => __('Nothing is due right now.'),
+            $skipped > 0 => __(':created preventive work order(s) created, :skipped skipped because the previous one is still open.', compact('created', 'skipped')),
+            default => __(':created preventive work order(s) created.', compact('created')),
+        };
 
         return back()->with('success', $message);
     }

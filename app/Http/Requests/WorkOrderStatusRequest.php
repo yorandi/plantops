@@ -32,7 +32,7 @@ class WorkOrderStatusRequest extends FormRequest
                     $to = WorkOrderStatus::tryFrom((string) $value);
 
                     if ($to && ! $workOrder->status->canTransitionTo($to)) {
-                        $fail("A work order that is {$workOrder->status->label()} cannot move to {$to->label()}.");
+                        $fail(__('A work order that is :from cannot move to :to.', ['from' => __($workOrder->status->label()), 'to' => __($to->label())]));
                     }
                 },
             ],

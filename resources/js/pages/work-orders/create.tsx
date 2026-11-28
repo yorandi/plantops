@@ -1,6 +1,7 @@
 import PageHeader from '@/components/page-header';
 import WorkOrderForm from '@/components/work-order-form';
 import AppLayout from '@/layouts/app-layout';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type UserSummary } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
@@ -20,13 +21,13 @@ interface Props {
 export default function WorkOrderCreate({ machines, technicians, defaults }: Props) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="New work order" />
+            <Head title={t('New work order')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
                     icon={<ClipboardList />}
                     tone="violet"
-                    title="New work order"
-                    description="Report a breakdown or plan maintenance work on a machine."
+                    title={t('New work order')}
+                    description={t('Report a breakdown or plan maintenance work on a machine.')}
                 />
                 <WorkOrderForm machines={machines} technicians={technicians} defaultMachineId={defaults.machine_id} />
             </div>

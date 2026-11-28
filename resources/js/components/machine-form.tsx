@@ -3,6 +3,7 @@ import SelectField from '@/components/select-field';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { t } from '@/lib/i18n';
 import { machineStatusOptions, type Machine, type MachineStatus } from '@/types/plantops';
 import { Link, useForm } from '@inertiajs/react';
 import { FormEventHandler } from 'react';
@@ -29,12 +30,19 @@ export default function MachineForm({ machine }: { machine?: Machine }) {
         <form onSubmit={submit} className="max-w-2xl space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                    <Label htmlFor="code">Asset code</Label>
-                    <Input id="code" value={data.code} onChange={(e) => setData('code', e.target.value)} placeholder="CNC-03" required autoFocus />
+                    <Label htmlFor="code">{t('Asset code')}</Label>
+                    <Input
+                        id="code"
+                        value={data.code}
+                        onChange={(e) => setData('code', e.target.value)}
+                        placeholder={t('CNC-03')}
+                        required
+                        autoFocus
+                    />
                     <InputError message={errors.code} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="status">Status</Label>
+                    <Label htmlFor="status">{t('Status')}</Label>
                     <SelectField
                         id="status"
                         value={data.status}
@@ -46,12 +54,12 @@ export default function MachineForm({ machine }: { machine?: Machine }) {
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="name">Machine name</Label>
+                <Label htmlFor="name">{t('Machine name')}</Label>
                 <Input
                     id="name"
                     value={data.name}
                     onChange={(e) => setData('name', e.target.value)}
-                    placeholder="Vertical Machining Center"
+                    placeholder={t('Vertical Machining Center')}
                     required
                 />
                 <InputError message={errors.name} />
@@ -59,32 +67,32 @@ export default function MachineForm({ machine }: { machine?: Machine }) {
 
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                    <Label htmlFor="location">Location / production line</Label>
+                    <Label htmlFor="location">{t('Location / production line')}</Label>
                     <Input
                         id="location"
                         value={data.location}
                         onChange={(e) => setData('location', e.target.value)}
-                        placeholder="SMT Line 1"
+                        placeholder={t('SMT Line 1')}
                         required
                     />
                     <InputError message={errors.location} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="manufacturer">Manufacturer</Label>
+                    <Label htmlFor="manufacturer">{t('Manufacturer')}</Label>
                     <Input
                         id="manufacturer"
                         value={data.manufacturer}
                         onChange={(e) => setData('manufacturer', e.target.value)}
-                        placeholder="Optional"
+                        placeholder={t('Optional')}
                     />
                     <InputError message={errors.manufacturer} />
                 </div>
             </div>
 
             <div className="flex items-center gap-3">
-                <Button disabled={processing}>{machine ? 'Save changes' : 'Add machine'}</Button>
+                <Button disabled={processing}>{machine ? t('Save changes') : t('Add machine')}</Button>
                 <Button variant="ghost" asChild>
-                    <Link href={machine ? route('machines.show', machine.id) : route('machines.index')}>Cancel</Link>
+                    <Link href={machine ? route('machines.show', machine.id) : route('machines.index')}>{t('Cancel')}</Link>
                 </Button>
             </div>
         </form>

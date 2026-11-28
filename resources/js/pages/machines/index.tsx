@@ -5,6 +5,7 @@ import { MachineStatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { machineStatusOptions, type Machine, type Paginated } from '@/types/plantops';
 import { Head, Link, router, usePage } from '@inertiajs/react';
@@ -33,19 +34,19 @@ export default function MachinesIndex({ machines, filters }: Props) {
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Machines" />
+            <Head title={t('Machines')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
                     icon={<Factory />}
                     tone="teal"
-                    title="Machines"
-                    description="Every asset on the shop floor with its current status."
+                    title={t('Machines')}
+                    description={t('Every asset on the shop floor with its current status.')}
                     actions={
                         auth.can.createMachine && (
                             <Button asChild>
                                 <Link href={route('machines.create')}>
                                     <Plus />
-                                    Add machine
+                                    {t('Add machine')}
                                 </Link>
                             </Button>
                         )
@@ -58,7 +59,7 @@ export default function MachinesIndex({ machines, filters }: Props) {
                         <Input
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            placeholder="Search code, name or line..."
+                            placeholder={t('Search code, name or line...')}
                             className="pl-9"
                         />
                     </form>
@@ -66,7 +67,7 @@ export default function MachinesIndex({ machines, filters }: Props) {
                         value={filters.status ?? ''}
                         onChange={(status) => applyFilters({ status })}
                         options={machineStatusOptions}
-                        emptyLabel="All statuses"
+                        emptyLabel={t('All statuses')}
                         className="sm:w-48"
                     />
                 </div>
@@ -75,11 +76,11 @@ export default function MachinesIndex({ machines, filters }: Props) {
                     <table className="w-full text-sm">
                         <thead className="bg-muted/50 text-muted-foreground text-left">
                             <tr>
-                                <th className="px-4 py-3 font-medium">Code</th>
-                                <th className="px-4 py-3 font-medium">Machine</th>
-                                <th className="px-4 py-3 font-medium">Location</th>
-                                <th className="px-4 py-3 font-medium">Status</th>
-                                <th className="px-4 py-3 text-right font-medium">Open WOs</th>
+                                <th className="px-4 py-3 font-medium">{t('Code')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Machine')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Location')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Status')}</th>
+                                <th className="px-4 py-3 text-right font-medium">{t('Open WOs')}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y">
@@ -106,7 +107,7 @@ export default function MachinesIndex({ machines, filters }: Props) {
                             {machines.data.length === 0 && (
                                 <tr>
                                     <td colSpan={5} className="text-muted-foreground px-4 py-10 text-center">
-                                        No machines match these filters.
+                                        {t('No machines match these filters.')}
                                     </td>
                                 </tr>
                             )}
@@ -114,7 +115,7 @@ export default function MachinesIndex({ machines, filters }: Props) {
                     </table>
                 </div>
 
-                <Pagination paginator={machines} noun="machines" />
+                <Pagination paginator={machines} noun={t('machines')} />
             </div>
         </AppLayout>
     );

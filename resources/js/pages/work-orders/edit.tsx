@@ -1,6 +1,7 @@
 import PageHeader from '@/components/page-header';
 import WorkOrderForm from '@/components/work-order-form';
 import AppLayout from '@/layouts/app-layout';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type UserSummary, type WorkOrder } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
@@ -27,7 +28,7 @@ export default function WorkOrderEdit({ workOrder, machines, technicians }: Prop
                     icon={<ClipboardList />}
                     tone="violet"
                     title={`Edit ${workOrder.number}`}
-                    description="Status is changed from the work order page so every change lands in its history."
+                    description={t('Status is changed from the work order page so every change lands in its history.')}
                 />
                 <WorkOrderForm workOrder={workOrder} machines={machines} technicians={technicians} />
             </div>

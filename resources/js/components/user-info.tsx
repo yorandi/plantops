@@ -1,5 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useInitials } from '@/hooks/use-initials';
+import { t } from '@/lib/i18n';
 import { type User } from '@/types';
 
 export function UserInfo({ user, showEmail = false }: { user: User; showEmail?: boolean }) {
@@ -18,7 +19,9 @@ export function UserInfo({ user, showEmail = false }: { user: User; showEmail?: 
                 {showEmail ? (
                     <span className="text-muted-foreground truncate text-xs">{user.email}</span>
                 ) : (
-                    <span className="text-muted-foreground truncate text-xs capitalize">{user.role}</span>
+                    <span className="text-muted-foreground truncate text-xs capitalize">
+                        {t(user.role.charAt(0).toUpperCase() + user.role.slice(1))}
+                    </span>
                 )}
             </div>
         </>

@@ -48,7 +48,7 @@ class MachineRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'code.regex' => 'Use letters, numbers and dashes only, e.g. CNC-01.',
+            'code.regex' => __('Use letters, numbers and dashes only, e.g. CNC-01.'),
         ];
     }
 }

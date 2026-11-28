@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { toDateInput } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import {
     priorityOptions,
     workOrderTypeOptions,
@@ -51,12 +52,12 @@ export default function WorkOrderForm({ workOrder, machines, technicians, defaul
     return (
         <form onSubmit={submit} className="max-w-2xl space-y-6">
             <div className="grid gap-2">
-                <Label htmlFor="title">Title</Label>
+                <Label htmlFor="title">{t('Title')}</Label>
                 <Input
                     id="title"
                     value={data.title}
                     onChange={(e) => setData('title', e.target.value)}
-                    placeholder="Hydraulic oil leak at main pump"
+                    placeholder={t('Hydraulic oil leak at main pump')}
                     required
                     autoFocus
                 />
@@ -64,24 +65,24 @@ export default function WorkOrderForm({ workOrder, machines, technicians, defaul
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="machine_id">Machine</Label>
+                <Label htmlFor="machine_id">{t('Machine')}</Label>
                 <SelectField
                     id="machine_id"
                     value={data.machine_id}
                     onChange={(v) => setData('machine_id', v)}
                     options={machineOptions}
-                    placeholder="Select a machine"
+                    placeholder={t('Select a machine')}
                 />
                 <InputError message={errors.machine_id} />
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">{t('Description')}</Label>
                 <Textarea
                     id="description"
                     value={data.description}
                     onChange={(e) => setData('description', e.target.value)}
-                    placeholder="What happened, symptoms, alarms shown..."
+                    placeholder={t('What happened, symptoms, alarms shown...')}
                     rows={4}
                 />
                 <InputError message={errors.description} />
@@ -89,12 +90,12 @@ export default function WorkOrderForm({ workOrder, machines, technicians, defaul
 
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                    <Label htmlFor="type">Type</Label>
+                    <Label htmlFor="type">{t('Type')}</Label>
                     <SelectField id="type" value={data.type} onChange={(v) => setData('type', v as WorkOrderType)} options={workOrderTypeOptions} />
                     <InputError message={errors.type} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="priority">Priority</Label>
+                    <Label htmlFor="priority">{t('Priority')}</Label>
                     <SelectField
                         id="priority"
                         value={data.priority}
@@ -104,39 +105,39 @@ export default function WorkOrderForm({ workOrder, machines, technicians, defaul
                     <InputError message={errors.priority} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="assigned_to">Assigned technician</Label>
+                    <Label htmlFor="assigned_to">{t('Assigned technician')}</Label>
                     <SelectField
                         id="assigned_to"
                         value={data.assigned_to}
                         onChange={(v) => setData('assigned_to', v)}
                         options={technicianOptions}
-                        emptyLabel="Unassigned"
+                        emptyLabel={t('Unassigned')}
                     />
                     <InputError message={errors.assigned_to} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="due_date">Due date</Label>
+                    <Label htmlFor="due_date">{t('Due date')}</Label>
                     <Input id="due_date" type="date" value={data.due_date} onChange={(e) => setData('due_date', e.target.value)} />
                     <InputError message={errors.due_date} />
                 </div>
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="notes">Notes</Label>
+                <Label htmlFor="notes">{t('Notes')}</Label>
                 <Textarea
                     id="notes"
                     value={data.notes}
                     onChange={(e) => setData('notes', e.target.value)}
-                    placeholder="Spare parts, findings..."
+                    placeholder={t('Spare parts, findings...')}
                     rows={3}
                 />
                 <InputError message={errors.notes} />
             </div>
 
             <div className="flex items-center gap-3">
-                <Button disabled={processing}>{workOrder ? 'Save changes' : 'Create work order'}</Button>
+                <Button disabled={processing}>{workOrder ? t('Save changes') : t('Create work order')}</Button>
                 <Button variant="ghost" asChild>
-                    <Link href={workOrder ? route('work-orders.show', workOrder.id) : route('work-orders.index')}>Cancel</Link>
+                    <Link href={workOrder ? route('work-orders.show', workOrder.id) : route('work-orders.index')}>{t('Cancel')}</Link>
                 </Button>
             </div>
         </form>

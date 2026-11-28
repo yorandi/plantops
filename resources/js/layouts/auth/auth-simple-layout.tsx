@@ -1,4 +1,6 @@
 import AppLogoIcon from '@/components/app-logo-icon';
+import AppearanceToggleDropdown from '@/components/appearance-dropdown';
+import LanguageSwitcher from '@/components/language-switcher';
 import { Link } from '@inertiajs/react';
 
 interface AuthLayoutProps {
@@ -10,13 +12,17 @@ interface AuthLayoutProps {
 
 export default function AuthSimpleLayout({ children, title, description }: AuthLayoutProps) {
     return (
-        <div className="bg-background flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+        <div className="bg-background relative flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
+            <div className="absolute top-4 right-4 flex items-center gap-1">
+                <LanguageSwitcher />
+                <AppearanceToggleDropdown />
+            </div>
             <div className="w-full max-w-sm">
                 <div className="flex flex-col gap-8">
                     <div className="flex flex-col items-center gap-4">
                         <Link href={route('home')} className="flex flex-col items-center gap-2 font-medium">
                             <div className="mb-1 flex h-9 w-9 items-center justify-center rounded-md">
-                                <AppLogoIcon className="size-9 fill-current text-[var(--foreground)] dark:text-white" />
+                                <AppLogoIcon className="text-primary size-9 fill-current" />
                             </div>
                             <span className="sr-only">{title}</span>
                         </Link>

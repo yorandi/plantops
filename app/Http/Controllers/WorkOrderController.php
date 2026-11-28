@@ -63,7 +63,7 @@ class WorkOrderController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
-        return to_route('work-orders.show', $workOrder)->with('success', "{$workOrder->number} created.");
+        return to_route('work-orders.show', $workOrder)->with('success', __(':number created.', ['number' => $workOrder->number]));
     }
 
     public function show(Request $request, WorkOrder $workOrder): Response
@@ -104,7 +104,7 @@ class WorkOrderController extends Controller
     {
         $workOrder->update($request->validated());
 
-        return to_route('work-orders.show', $workOrder)->with('success', "{$workOrder->number} updated.");
+        return to_route('work-orders.show', $workOrder)->with('success', __(':number updated.', ['number' => $workOrder->number]));
     }
 
     public function destroy(WorkOrder $workOrder): RedirectResponse
@@ -113,7 +113,7 @@ class WorkOrderController extends Controller
 
         $workOrder->delete();
 
-        return to_route('work-orders.index')->with('success', "{$workOrder->number} deleted.");
+        return to_route('work-orders.index')->with('success', __(':number deleted.', ['number' => $workOrder->number]));
     }
 
     /**

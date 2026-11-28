@@ -45,10 +45,10 @@ class PreventiveScheduleRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'machine_id' => 'machine',
-            'assigned_to' => 'technician',
-            'interval_days' => 'interval',
-            'next_due_date' => 'next due date',
+            'machine_id' => __('machine'),
+            'assigned_to' => __('technician'),
+            'interval_days' => __('interval'),
+            'next_due_date' => __('next due date'),
         ];
     }
 }

@@ -7,9 +7,18 @@ import { Input } from '@/components/ui/input';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
-import { priorityOptions, workOrderStatusOptions, type MachineSummary, type Paginated, type WorkOrder } from '@/types/plantops';
+import {
+    labelFor,
+    priorityOptions,
+    workOrderStatusOptions,
+    workOrderTypeOptions,
+    type MachineSummary,
+    type Paginated,
+    type WorkOrder,
+} from '@/types/plantops';
 import { Head, Link, router } from '@inertiajs/react';
 import { CalendarClock, ClipboardList, Plus, Search, Wrench } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
@@ -44,18 +53,18 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Work orders" />
+            <Head title={t('Work orders')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
                     icon={<ClipboardList />}
                     tone="violet"
-                    title="Work orders"
-                    description="Corrective and preventive maintenance jobs."
+                    title={t('Work orders')}
+                    description={t('Corrective and preventive maintenance jobs.')}
                     actions={
                         <Button asChild>
                             <Link href={route('work-orders.create')}>
                                 <Plus />
-                                New work order
+                                {t('New work order')}
                             </Link>
                         </Button>
                     }
@@ -70,13 +79,13 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                         className="justify-start"
                     >
                         <ToggleGroupItem value="all" className="px-3">
-                            All
+                            {t('All')}
                         </ToggleGroupItem>
                         <ToggleGroupItem value="mine" className="px-3">
-                            Assigned to me
+                            {t('Assigned to me')}
                         </ToggleGroupItem>
                         <ToggleGroupItem value="overdue" className="px-3">
-                            Overdue
+                            {t('Overdue')}
                         </ToggleGroupItem>
                     </ToggleGroup>
 
@@ -86,7 +95,7 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                             <Input
                                 value={search}
                                 onChange={(e) => setSearch(e.target.value)}
-                                placeholder="Search title or WO-number..."
+                                placeholder={t('Search title or WO-number...')}
                                 className="pl-9"
                             />
                         </form>
@@ -94,19 +103,19 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                             value={filters.status ?? ''}
                             onChange={(status) => applyFilters({ status })}
                             options={workOrderStatusOptions}
-                            emptyLabel="All statuses"
+                            emptyLabel={t('All statuses')}
                         />
                         <SelectField
                             value={filters.priority ?? ''}
                             onChange={(priority) => applyFilters({ priority })}
                             options={priorityOptions}
-                            emptyLabel="All priorities"
+                            emptyLabel={t('All priorities')}
                         />
                         <SelectField
                             value={filters.machine ?? ''}
                             onChange={(machine) => applyFilters({ machine })}
                             options={machines.map((m) => ({ value: String(m.id), label: `${m.code} · ${m.name}` }))}
-                            emptyLabel="All machines"
+                            emptyLabel={t('All machines')}
                         />
                     </div>
                 </div>
@@ -115,12 +124,12 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                     <table className="w-full text-sm">
                         <thead className="bg-muted/50 text-muted-foreground text-left">
                             <tr>
-                                <th className="px-4 py-3 font-medium">Work order</th>
-                                <th className="px-4 py-3 font-medium">Machine</th>
-                                <th className="px-4 py-3 font-medium">Technician</th>
-                                <th className="px-4 py-3 font-medium">Priority</th>
-                                <th className="px-4 py-3 font-medium">Status</th>
-                                <th className="px-4 py-3 font-medium">Due</th>
+                                <th className="px-4 py-3 font-medium">{t('Work order')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Machine')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Technician')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Priority')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Status')}</th>
+                                <th className="px-4 py-3 font-medium">{t('Due')}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y">
@@ -134,7 +143,7 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                                             <span className="font-mono">{wo.number}</span>
                                             <span>·</span>
                                             {wo.type === 'preventive' ? <CalendarClock className="size-3" /> : <Wrench className="size-3" />}
-                                            <span className="capitalize">{wo.type}</span>
+                                            <span>{t(labelFor(workOrderTypeOptions, wo.type))}</span>
                                         </div>
                                     </td>
                                     <td className="px-4 py-3">
@@ -144,7 +153,7 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                                             </Link>
                                         )}
                                     </td>
-                                    <td className="text-muted-foreground px-4 py-3">{wo.assignee?.name ?? 'Unassigned'}</td>
+                                    <td className="text-muted-foreground px-4 py-3">{wo.assignee?.name ?? t('Unassigned')}</td>
                                     <td className="px-4 py-3">
                                         <PriorityBadge priority={wo.priority} />
                                     </td>
@@ -153,14 +162,14 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                                     </td>
                                     <td className={cn('px-4 py-3 whitespace-nowrap', wo.is_overdue && 'font-medium text-red-600 dark:text-red-400')}>
                                         {formatDate(wo.due_date)}
-                                        {wo.is_overdue && <div className="text-xs">Overdue</div>}
+                                        {wo.is_overdue && <div className="text-xs">{t('Overdue')}</div>}
                                     </td>
                                 </tr>
                             ))}
                             {workOrders.data.length === 0 && (
                                 <tr>
                                     <td colSpan={6} className="text-muted-foreground px-4 py-10 text-center">
-                                        No work orders match these filters.
+                                        {t('No work orders match these filters.')}
                                     </td>
                                 </tr>
                             )}
@@ -168,7 +177,7 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                     </table>
                 </div>
 
-                <Pagination paginator={workOrders} noun="work orders" />
+                <Pagination paginator={workOrders} noun={t('work orders')} />
             </div>
         </AppLayout>
     );

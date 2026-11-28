@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate, formatDateTime, formatDuration } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem } from '@/types';
 import { type Machine, type MachineDowntime, type PreventiveSchedule, type WorkOrder } from '@/types/plantops';
 import { Head, Link } from '@inertiajs/react';
@@ -48,14 +49,14 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                             <Button asChild>
                                 <Link href={route('work-orders.create', { machine: machine.id })}>
                                     <Plus />
-                                    Report problem
+                                    {t('Report problem')}
                                 </Link>
                             </Button>
                             {can.update && (
                                 <Button variant="outline" asChild>
                                     <Link href={route('machines.edit', machine.id)}>
                                         <Pencil />
-                                        Edit
+                                        {t('Edit')}
                                     </Link>
                                 </Button>
                             )}
@@ -63,7 +64,9 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                                 <ConfirmDelete
                                     url={route('machines.destroy', machine.id)}
                                     title={`Delete ${machine.code}?`}
-                                    description="This also deletes its work orders, preventive schedules and downtime history. This cannot be undone."
+                                    description={t(
+                                        'This also deletes its work orders, preventive schedules and downtime history. This cannot be undone.',
+                                    )}
                                 />
                             )}
                         </>
@@ -73,19 +76,19 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                 <div className="grid gap-4 sm:grid-cols-3">
                     <Card>
                         <CardHeader className="pb-2">
-                            <CardDescription>Downtime, last 30 days</CardDescription>
+                            <CardDescription>{t('Downtime, last 30 days')}</CardDescription>
                             <CardTitle className="text-2xl tabular-nums">{formatDuration(downtimeMinutes30d)}</CardTitle>
                         </CardHeader>
                     </Card>
                     <Card>
                         <CardHeader className="pb-2">
-                            <CardDescription>Availability, last 30 days</CardDescription>
+                            <CardDescription>{t('Availability, last 30 days')}</CardDescription>
                             <CardTitle className="text-2xl tabular-nums">{availability.toFixed(1)}%</CardTitle>
                         </CardHeader>
                     </Card>
                     <Card>
                         <CardHeader className="pb-2">
-                            <CardDescription>Open work orders</CardDescription>
+                            <CardDescription>{t('Open work orders')}</CardDescription>
                             <CardTitle className="text-2xl tabular-nums">{openWorkOrders.length}</CardTitle>
                         </CardHeader>
                     </Card>
@@ -94,20 +97,20 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                 <div className="grid gap-6 lg:grid-cols-2">
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Open work orders</CardTitle>
+                            <CardTitle className="text-base">{t('Open work orders')}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <WorkOrderList items={openWorkOrders} empty="No open work orders." />
+                            <WorkOrderList items={openWorkOrders} empty={t('No open work orders.')} />
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Preventive schedules</CardTitle>
+                            <CardTitle className="text-base">{t('Preventive schedules')}</CardTitle>
                         </CardHeader>
                         <CardContent>
                             {schedules.length === 0 ? (
-                                <p className="text-muted-foreground text-sm">No preventive schedules for this machine.</p>
+                                <p className="text-muted-foreground text-sm">{t('No preventive schedules for this machine.')}</p>
                             ) : (
                                 <ul className="divide-y text-sm">
                                     {schedules.map((s) => (
@@ -115,11 +118,14 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                                             <div>
                                                 <p className="font-medium">{s.title}</p>
                                                 <p className="text-muted-foreground text-xs">
-                                                    Every {s.interval_days} days{s.assignee ? ` · ${s.assignee.name}` : ''}
-                                                    {!s.is_active && ' · paused'}
+                                                    {t('Every :days days', { days: s.interval_days })}
+                                                    {s.assignee ? ` · ${s.assignee.name}` : ''}
+                                                    {!s.is_active && ` · ${t('paused')}`}
                                                 </p>
                                             </div>
-                                            <span className="text-muted-foreground shrink-0 text-xs">Next: {formatDate(s.next_due_date)}</span>
+                                            <span className="text-muted-foreground shrink-0 text-xs">
+                                                {t('Next: :date', { date: formatDate(s.next_due_date) })}
+                                            </span>
                                         </li>
                                     ))}
                                 </ul>
@@ -129,20 +135,20 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
 
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Recently completed</CardTitle>
+                            <CardTitle className="text-base">{t('Recently completed')}</CardTitle>
                         </CardHeader>
                         <CardContent>
-                            <WorkOrderList items={recentWorkOrders} empty="Nothing completed yet." />
+                            <WorkOrderList items={recentWorkOrders} empty={t('Nothing completed yet.')} />
                         </CardContent>
                     </Card>
 
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Downtime log</CardTitle>
+                            <CardTitle className="text-base">{t('Downtime log')}</CardTitle>
                         </CardHeader>
                         <CardContent>
                             {downtimes.length === 0 ? (
-                                <p className="text-muted-foreground text-sm">No stops in the last 30 days.</p>
+                                <p className="text-muted-foreground text-sm">{t('No stops in the last 30 days.')}</p>
                             ) : (
                                 <ul className="divide-y text-sm">
                                     {downtimes.map((d) => {
@@ -155,7 +161,7 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                                                     <span className="text-muted-foreground text-xs">{formatDateTime(d.started_at)}</span>
                                                 </div>
                                                 <span className="tabular-nums">
-                                                    {d.ended_at ? formatDuration(minutes) : `ongoing · ${formatDuration(minutes)}`}
+                                                    {d.ended_at ? formatDuration(minutes) : `${t('ongoing')} · ${formatDuration(minutes)}`}
                                                 </span>
                                             </li>
                                         );
@@ -182,8 +188,8 @@ function WorkOrderList({ items, empty }: { items: WorkOrder[]; empty: string }) 
                             <span className="text-muted-foreground font-mono">{wo.number}</span> {wo.title}
                         </Link>
                         <p className="text-muted-foreground text-xs">
-                            {wo.assignee?.name ?? 'Unassigned'} · due {formatDate(wo.due_date)}
-                            {wo.is_overdue && <span className="font-medium text-red-600 dark:text-red-400"> · overdue</span>}
+                            {wo.assignee?.name ?? t('Unassigned')} · {t('due :date', { date: formatDate(wo.due_date) })}
+                            {wo.is_overdue && <span className="font-medium text-red-600 dark:text-red-400"> · {t('overdue')}</span>}
                         </p>
                     </div>
                     <div className="flex shrink-0 gap-1">

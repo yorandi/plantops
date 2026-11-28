@@ -1,6 +1,7 @@
 import MachineForm from '@/components/machine-form';
 import PageHeader from '@/components/page-header';
 import AppLayout from '@/layouts/app-layout';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem } from '@/types';
 import { type Machine } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
@@ -21,7 +22,7 @@ export default function MachineEdit({ machine }: { machine: Machine }) {
                     icon={<Factory />}
                     tone="teal"
                     title={`Edit ${machine.code}`}
-                    description="Changing the status to Down or Maintenance starts a downtime record; back to Running closes it."
+                    description={t('Changing the status to Down or Maintenance starts a downtime record; back to Running closes it.')}
                 />
                 <MachineForm machine={machine} />
             </div>

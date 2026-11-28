@@ -2,6 +2,7 @@ import ConfirmDelete from '@/components/confirm-delete';
 import PageHeader from '@/components/page-header';
 import PreventiveScheduleForm from '@/components/preventive-schedule-form';
 import AppLayout from '@/layouts/app-layout';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type PreventiveSchedule, type UserSummary } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
@@ -21,18 +22,18 @@ export default function PreventiveScheduleEdit({ schedule, machines, technicians
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Edit preventive schedule" />
+            <Head title={t('Edit preventive schedule')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
                     icon={<CalendarClock />}
                     tone="indigo"
-                    title="Edit preventive schedule"
+                    title={t('Edit preventive schedule')}
                     description={schedule.title}
                     actions={
                         <ConfirmDelete
                             url={route('preventive-schedules.destroy', schedule.id)}
-                            title="Delete this schedule?"
-                            description="No new work orders will be generated. Work orders created earlier are kept."
+                            title={t('Delete this schedule?')}
+                            description={t('No new work orders will be generated. Work orders created earlier are kept.')}
                         />
                     }
                 />

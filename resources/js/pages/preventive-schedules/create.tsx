@@ -1,6 +1,7 @@
 import PageHeader from '@/components/page-header';
 import PreventiveScheduleForm from '@/components/preventive-schedule-form';
 import AppLayout from '@/layouts/app-layout';
+import { t } from '@/lib/i18n';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type UserSummary } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
@@ -20,13 +21,13 @@ interface Props {
 export default function PreventiveScheduleCreate({ machines, technicians, defaults }: Props) {
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Add preventive schedule" />
+            <Head title={t('Add preventive schedule')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
                     icon={<CalendarClock />}
                     tone="indigo"
-                    title="Add preventive schedule"
-                    description="A work order is created automatically on the due date, then the next due date moves forward by the interval."
+                    title={t('Add preventive schedule')}
+                    description={t('A work order is created automatically on the due date, then the next due date moves forward by the interval.')}
                 />
                 <PreventiveScheduleForm machines={machines} technicians={technicians} defaultMachineId={defaults.machine_id} />
             </div>

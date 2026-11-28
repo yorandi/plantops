@@ -46,8 +46,8 @@ class WorkOrderRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'machine_id' => 'machine',
-            'assigned_to' => 'technician',
+            'machine_id' => __('machine'),
+            'assigned_to' => __('technician'),
         ];
     }
 }
