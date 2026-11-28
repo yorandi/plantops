@@ -19,9 +19,10 @@ import { FormEventHandler, type ReactNode } from 'react';
 interface Props {
     workOrder: WorkOrder;
     nextStatuses: Option<WorkOrderStatus>[];
+    can: { update: boolean; updateStatus: boolean; delete: boolean };
 }
 
-export default function WorkOrderShow({ workOrder, nextStatuses }: Props) {
+export default function WorkOrderShow({ workOrder, nextStatuses, can }: Props) {
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Work orders', href: '/work-orders' },
         { title: workOrder.number, href: `/work-orders/${workOrder.id}` },
@@ -43,17 +44,21 @@ export default function WorkOrderShow({ workOrder, nextStatuses }: Props) {
                     }
                     actions={
                         <>
-                            <Button variant="outline" asChild>
-                                <Link href={route('work-orders.edit', workOrder.id)}>
-                                    <Pencil />
-                                    Edit
-                                </Link>
-                            </Button>
-                            <ConfirmDelete
-                                url={route('work-orders.destroy', workOrder.id)}
-                                title={`Delete ${workOrder.number}?`}
-                                description="The work order and its status history will be removed. This cannot be undone."
-                            />
+                            {can.update && (
+                                <Button variant="outline" asChild>
+                                    <Link href={route('work-orders.edit', workOrder.id)}>
+                                        <Pencil />
+                                        Edit
+                                    </Link>
+                                </Button>
+                            )}
+                            {can.delete && (
+                                <ConfirmDelete
+                                    url={route('work-orders.destroy', workOrder.id)}
+                                    title={`Delete ${workOrder.number}?`}
+                                    description="The work order and its status history will be removed. This cannot be undone."
+                                />
+                            )}
                         </>
                     }
                 />
@@ -135,7 +140,18 @@ export default function WorkOrderShow({ workOrder, nextStatuses }: Props) {
                         </Card>
                     </div>
 
-                    <StatusPanel key={workOrder.status} workOrder={workOrder} nextStatuses={nextStatuses} />
+                    {can.updateStatus ? (
+                        <StatusPanel key={workOrder.status} workOrder={workOrder} nextStatuses={nextStatuses} />
+                    ) : (
+                        <Card className="h-fit">
+                            <CardHeader>
+                                <CardTitle className="text-base">Update status</CardTitle>
+                            </CardHeader>
+                            <CardContent className="text-muted-foreground text-sm">
+                                Only the assigned technician or a supervisor can change the status of this work order.
+                            </CardContent>
+                        </Card>
+                    )}
                 </div>
             </div>
         </AppLayout>
@@ -151,7 +167,7 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
     );
 }
 
-function StatusPanel({ workOrder, nextStatuses }: Props) {
+function StatusPanel({ workOrder, nextStatuses }: Pick<Props, 'workOrder' | 'nextStatuses'>) {
     const { data, setData, patch, processing, errors, reset } = useForm({
         status: nextStatuses[0]?.value ?? '',
         note: '',

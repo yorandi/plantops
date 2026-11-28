@@ -2,6 +2,7 @@ import { LucideIcon } from 'lucide-react';
 
 export interface Auth {
     user: User;
+    can: { createMachine?: boolean; createWorkOrder?: boolean };
 }
 
 export interface BreadcrumbItem {

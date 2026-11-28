@@ -13,7 +13,7 @@ class WorkOrderStatusRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return $this->user()->can('updateStatus', $this->route('work_order'));
     }
 
     /**

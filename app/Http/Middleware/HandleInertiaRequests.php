@@ -2,6 +2,8 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Machine;
+use App\Models\WorkOrder;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
@@ -44,6 +46,10 @@ class HandleInertiaRequests extends Middleware
             'quote' => ['message' => trim($message), 'author' => trim($author)],
             'auth' => [
                 'user' => $request->user(),
+                'can' => $request->user() ? [
+                    'createMachine' => $request->user()->can('create', Machine::class),
+                    'createWorkOrder' => $request->user()->can('create', WorkOrder::class),
+                ] : [],
             ],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),

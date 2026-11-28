@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use App\Enums\MachineStatus;
+use App\Models\Machine;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -10,7 +11,11 @@ class MachineRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $machine = $this->route('machine');
+
+        return $machine instanceof Machine
+            ? $this->user()->can('update', $machine)
+            : $this->user()->can('create', Machine::class);
     }
 
     protected function prepareForValidation(): void

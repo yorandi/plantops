@@ -17,9 +17,10 @@ interface Props {
     schedules: PreventiveSchedule[];
     downtimes: MachineDowntime[];
     downtimeMinutes30d: number;
+    can: { update: boolean; delete: boolean };
 }
 
-export default function MachineShow({ machine, openWorkOrders, recentWorkOrders, schedules, downtimes, downtimeMinutes30d }: Props) {
+export default function MachineShow({ machine, openWorkOrders, recentWorkOrders, schedules, downtimes, downtimeMinutes30d, can }: Props) {
     const breadcrumbs: BreadcrumbItem[] = [
         { title: 'Machines', href: '/machines' },
         { title: machine.code, href: `/machines/${machine.id}` },
@@ -48,17 +49,21 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                                     Report problem
                                 </Link>
                             </Button>
-                            <Button variant="outline" asChild>
-                                <Link href={route('machines.edit', machine.id)}>
-                                    <Pencil />
-                                    Edit
-                                </Link>
-                            </Button>
-                            <ConfirmDelete
-                                url={route('machines.destroy', machine.id)}
-                                title={`Delete ${machine.code}?`}
-                                description="This also deletes its work orders, preventive schedules and downtime history. This cannot be undone."
-                            />
+                            {can.update && (
+                                <Button variant="outline" asChild>
+                                    <Link href={route('machines.edit', machine.id)}>
+                                        <Pencil />
+                                        Edit
+                                    </Link>
+                                </Button>
+                            )}
+                            {can.delete && (
+                                <ConfirmDelete
+                                    url={route('machines.destroy', machine.id)}
+                                    title={`Delete ${machine.code}?`}
+                                    description="This also deletes its work orders, preventive schedules and downtime history. This cannot be undone."
+                                />
+                            )}
                         </>
                     }
                 />

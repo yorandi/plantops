@@ -8,6 +8,7 @@ use App\Http\Requests\MachineRequest;
 use App\Models\Machine;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -36,6 +37,8 @@ class MachineController extends Controller
 
     public function create(): Response
     {
+        Gate::authorize('create', Machine::class);
+
         return Inertia::render('machines/create');
     }
 
@@ -46,7 +49,7 @@ class MachineController extends Controller
         return to_route('machines.show', $machine)->with('success', "Machine {$machine->code} added.");
     }
 
-    public function show(Machine $machine): Response
+    public function show(Request $request, Machine $machine): Response
     {
         $from = now()->subDays(30);
 
@@ -57,6 +60,10 @@ class MachineController extends Controller
 
         return Inertia::render('machines/show', [
             'machine' => $machine,
+            'can' => [
+                'update' => $request->user()->can('update', $machine),
+                'delete' => $request->user()->can('delete', $machine),
+            ],
             'openWorkOrders' => $machine->workOrders()
                 ->with('assignee:id,name')
                 ->where('status', '!=', WorkOrderStatus::Done)
@@ -76,6 +83,8 @@ class MachineController extends Controller
 
     public function edit(Machine $machine): Response
     {
+        Gate::authorize('update', $machine);
+
         return Inertia::render('machines/edit', [
             'machine' => $machine,
         ]);
@@ -90,6 +99,8 @@ class MachineController extends Controller
 
     public function destroy(Machine $machine): RedirectResponse
     {
+        Gate::authorize('delete', $machine);
+
         $machine->delete();
 
         return to_route('machines.index')->with('success', "Machine {$machine->code} deleted.");

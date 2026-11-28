@@ -10,6 +10,7 @@ use App\Models\User;
 use App\Models\WorkOrder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -65,7 +66,7 @@ class WorkOrderController extends Controller
         return to_route('work-orders.show', $workOrder)->with('success', "{$workOrder->number} created.");
     }
 
-    public function show(WorkOrder $workOrder): Response
+    public function show(Request $request, WorkOrder $workOrder): Response
     {
         $workOrder->load([
             'machine',
@@ -77,6 +78,11 @@ class WorkOrderController extends Controller
 
         return Inertia::render('work-orders/show', [
             'workOrder' => $workOrder,
+            'can' => [
+                'update' => $request->user()->can('update', $workOrder),
+                'updateStatus' => $request->user()->can('updateStatus', $workOrder),
+                'delete' => $request->user()->can('delete', $workOrder),
+            ],
             'nextStatuses' => collect($workOrder->status->allowedTransitions())->map(fn (WorkOrderStatus $s) => [
                 'value' => $s->value,
                 'label' => $s->label(),
@@ -86,6 +92,8 @@ class WorkOrderController extends Controller
 
     public function edit(WorkOrder $workOrder): Response
     {
+        Gate::authorize('update', $workOrder);
+
         return Inertia::render('work-orders/edit', [
             ...$this->formOptions(),
             'workOrder' => $workOrder,
@@ -101,6 +109,8 @@ class WorkOrderController extends Controller
 
     public function destroy(WorkOrder $workOrder): RedirectResponse
     {
+        Gate::authorize('delete', $workOrder);
+
         $workOrder->delete();
 
         return to_route('work-orders.index')->with('success', "{$workOrder->number} deleted.");

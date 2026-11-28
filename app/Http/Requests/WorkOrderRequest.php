@@ -5,6 +5,7 @@ namespace App\Http\Requests;
 use App\Enums\UserRole;
 use App\Enums\WorkOrderPriority;
 use App\Enums\WorkOrderType;
+use App\Models\WorkOrder;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -12,7 +13,11 @@ class WorkOrderRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        $workOrder = $this->route('work_order');
+
+        return $workOrder instanceof WorkOrder
+            ? $this->user()->can('update', $workOrder)
+            : $this->user()->can('create', WorkOrder::class);
     }
 
     /**

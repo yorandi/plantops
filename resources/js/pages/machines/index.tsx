@@ -5,9 +5,9 @@ import { MachineStatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AppLayout from '@/layouts/app-layout';
-import { type BreadcrumbItem } from '@/types';
+import { type BreadcrumbItem, type SharedData } from '@/types';
 import { machineStatusOptions, type Machine, type Paginated } from '@/types/plantops';
-import { Head, Link, router } from '@inertiajs/react';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 import { Plus, Search } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
@@ -19,6 +19,7 @@ interface Props {
 }
 
 export default function MachinesIndex({ machines, filters }: Props) {
+    const { auth } = usePage<SharedData>().props;
     const [search, setSearch] = useState(filters.search ?? '');
 
     const applyFilters = (next: Props['filters']) => {
@@ -38,12 +39,14 @@ export default function MachinesIndex({ machines, filters }: Props) {
                     title="Machines"
                     description="Every asset on the shop floor with its current status."
                     actions={
-                        <Button asChild>
-                            <Link href={route('machines.create')}>
-                                <Plus />
-                                Add machine
-                            </Link>
-                        </Button>
+                        auth.can.createMachine && (
+                            <Button asChild>
+                                <Link href={route('machines.create')}>
+                                    <Plus />
+                                    Add machine
+                                </Link>
+                            </Button>
+                        )
                     }
                 />
 
