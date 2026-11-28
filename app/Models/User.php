@@ -2,18 +2,22 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Enums\UserRole;
+use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
-     * The attributes that are mass assignable.
+     * The attributes that are mass assignable. "role" is left out on purpose
+     * so a registration or profile form can never promote a user.
      *
      * @var list<string>
      */
@@ -21,6 +25,15 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+    ];
+
+    /**
+     * New accounts (e.g. self-registration) start as technicians.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'role' => 'technician',
     ];
 
     /**
@@ -43,6 +56,46 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'role' => UserRole::class,
         ];
+    }
+
+    public function hasRole(UserRole ...$roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === UserRole::Admin;
+    }
+
+    /**
+     * Admins and supervisors plan and manage maintenance work.
+     */
+    public function isManager(): bool
+    {
+        return $this->hasRole(UserRole::Admin, UserRole::Supervisor);
+    }
+
+    public function isTechnician(): bool
+    {
+        return $this->role === UserRole::Technician;
+    }
+
+    /**
+     * @param  Builder<User>  $query
+     */
+    public function scopeTechnicians(Builder $query): void
+    {
+        $query->where('role', UserRole::Technician);
+    }
+
+    /**
+     * @return HasMany<WorkOrder, $this>
+     */
+    public function assignedWorkOrders(): HasMany
+    {
+        return $this->hasMany(WorkOrder::class, 'assigned_to');
     }
 }
