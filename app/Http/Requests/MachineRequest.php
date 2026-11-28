@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Requests;
+
+use App\Enums\MachineStatus;
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+
+class MachineRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('code')) {
+            $this->merge(['code' => strtoupper(trim((string) $this->input('code')))]);
+        }
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        return [
+            'code' => [
+                'required', 'string', 'max:30', 'regex:/^[A-Z0-9][A-Z0-9\-]*$/',
+                Rule::unique('machines', 'code')->ignore($this->route('machine')),
+            ],
+            'name' => ['required', 'string', 'max:255'],
+            'location' => ['required', 'string', 'max:255'],
+            'manufacturer' => ['nullable', 'string', 'max:255'],
+            'status' => ['required', Rule::enum(MachineStatus::class)],
+        ];
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'code.regex' => 'Use letters, numbers and dashes only, e.g. CNC-01.',
+        ];
+    }
+}

@@ -1,0 +1,111 @@
+import PageHeader from '@/components/page-header';
+import Pagination from '@/components/pagination';
+import SelectField from '@/components/select-field';
+import { MachineStatusBadge } from '@/components/status-badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import AppLayout from '@/layouts/app-layout';
+import { type BreadcrumbItem } from '@/types';
+import { machineStatusOptions, type Machine, type Paginated } from '@/types/plantops';
+import { Head, Link, router } from '@inertiajs/react';
+import { Plus, Search } from 'lucide-react';
+import { FormEventHandler, useState } from 'react';
+
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'Machines', href: '/machines' }];
+
+interface Props {
+    machines: Paginated<Machine>;
+    filters: { search?: string; status?: string };
+}
+
+export default function MachinesIndex({ machines, filters }: Props) {
+    const [search, setSearch] = useState(filters.search ?? '');
+
+    const applyFilters = (next: Props['filters']) => {
+        router.get(route('machines.index'), { ...filters, ...next }, { preserveState: true, replace: true });
+    };
+
+    const submitSearch: FormEventHandler = (e) => {
+        e.preventDefault();
+        applyFilters({ search });
+    };
+
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title="Machines" />
+            <div className="flex flex-1 flex-col gap-6 p-4">
+                <PageHeader
+                    title="Machines"
+                    description="Every asset on the shop floor with its current status."
+                    actions={
+                        <Button asChild>
+                            <Link href={route('machines.create')}>
+                                <Plus />
+                                Add machine
+                            </Link>
+                        </Button>
+                    }
+                />
+
+                <div className="flex flex-col gap-3 sm:flex-row">
+                    <form onSubmit={submitSearch} className="relative flex-1">
+                        <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search code, name or line..." className="pl-9" />
+                    </form>
+                    <SelectField
+                        value={filters.status ?? ''}
+                        onChange={(status) => applyFilters({ status })}
+                        options={machineStatusOptions}
+                        emptyLabel="All statuses"
+                        className="sm:w-48"
+                    />
+                </div>
+
+                <div className="overflow-x-auto rounded-xl border">
+                    <table className="w-full text-sm">
+                        <thead className="bg-muted/50 text-muted-foreground text-left">
+                            <tr>
+                                <th className="px-4 py-3 font-medium">Code</th>
+                                <th className="px-4 py-3 font-medium">Machine</th>
+                                <th className="px-4 py-3 font-medium">Location</th>
+                                <th className="px-4 py-3 font-medium">Status</th>
+                                <th className="px-4 py-3 text-right font-medium">Open WOs</th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y">
+                            {machines.data.map((machine) => (
+                                <tr key={machine.id} className="hover:bg-muted/30">
+                                    <td className="px-4 py-3 font-mono font-medium">
+                                        <Link href={route('machines.show', machine.id)} className="hover:underline">
+                                            {machine.code}
+                                        </Link>
+                                    </td>
+                                    <td className="px-4 py-3">
+                                        <Link href={route('machines.show', machine.id)} className="hover:underline">
+                                            {machine.name}
+                                        </Link>
+                                        {machine.manufacturer && <div className="text-muted-foreground text-xs">{machine.manufacturer}</div>}
+                                    </td>
+                                    <td className="text-muted-foreground px-4 py-3">{machine.location}</td>
+                                    <td className="px-4 py-3">
+                                        <MachineStatusBadge status={machine.status} />
+                                    </td>
+                                    <td className="px-4 py-3 text-right tabular-nums">{machine.open_work_orders_count ?? 0}</td>
+                                </tr>
+                            ))}
+                            {machines.data.length === 0 && (
+                                <tr>
+                                    <td colSpan={5} className="text-muted-foreground px-4 py-10 text-center">
+                                        No machines match these filters.
+                                    </td>
+                                </tr>
+                            )}
+                        </tbody>
+                    </table>
+                </div>
+
+                <Pagination paginator={machines} noun="machines" />
+            </div>
+        </AppLayout>
+    );
+}

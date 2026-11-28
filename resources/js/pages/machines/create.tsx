@@ -1,0 +1,22 @@
+import MachineForm from '@/components/machine-form';
+import PageHeader from '@/components/page-header';
+import AppLayout from '@/layouts/app-layout';
+import { type BreadcrumbItem } from '@/types';
+import { Head } from '@inertiajs/react';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Machines', href: '/machines' },
+    { title: 'Add machine', href: '/machines/create' },
+];
+
+export default function MachineCreate() {
+    return (
+        <AppLayout breadcrumbs={breadcrumbs}>
+            <Head title="Add machine" />
+            <div className="flex flex-1 flex-col gap-6 p-4">
+                <PageHeader title="Add machine" description="Register a machine or asset so work orders and schedules can be tracked against it." />
+                <MachineForm />
+            </div>
+        </AppLayout>
+    );
+}
