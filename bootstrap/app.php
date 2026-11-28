@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\BlockInDemoMode;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Foundation\Application;
@@ -14,6 +15,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Laravel Cloud (and most hosts) terminate HTTPS at a proxy.
+        $middleware->trustProxies(at: '*');
+
+        $middleware->alias([
+            'demo' => BlockInDemoMode::class,
+        ]);
+
         $middleware->web(append: [
             SetLocale::class,
             HandleInertiaRequests::class,

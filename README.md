@@ -19,7 +19,7 @@ Built as a portfolio project with factories and shipyards in mind (SMT lines, in
 
 ## Stack
 
-Laravel 12 · Inertia 2 · React 19 + TypeScript · Tailwind 4 (Laravel React starter kit) · Pest · SQLite in development
+Laravel 12 · Inertia 2 · React 19 + TypeScript · Tailwind 4 (Laravel React starter kit) · Pest · SQLite in development, MySQL/Postgres in production (tested on SQLite and MariaDB)
 
 ## Getting started
 
@@ -55,6 +55,35 @@ php artisan schedule:work                  # run the scheduler locally
 ```
 
 In production, add the usual cron entry: `* * * * * php artisan schedule:run`.
+
+## Deploying to Laravel Cloud
+
+The app is ready for [Laravel Cloud](https://cloud.laravel.com) as a public demo.
+
+1. Push this repository to GitHub.
+2. In Laravel Cloud, create an application from the repository and pick the region closest to your users.
+3. Add a database (MySQL or Postgres) and attach it to the environment; Laravel Cloud injects the `DB_*` variables.
+4. Set these environment variables:
+
+    ```env
+    APP_NAME=PlantOps
+    APP_TIMEZONE=Asia/Jakarta
+    DEMO_MODE=true
+    ```
+
+5. Keep the default build commands (`composer install --no-dev`, `npm ci`, `npm run build`) and use `php artisan migrate --force` as the deploy command.
+6. Turn on the **scheduler** for the app compute. It runs the hourly preventive generator and, in demo mode, the nightly reset.
+7. After the first deploy, run `php artisan plantops:reset-demo` once from the Commands tab to load the demo data.
+
+### Demo mode
+
+With `DEMO_MODE=true`:
+
+- self-registration is closed (visitors use the demo accounts, offered as one-click buttons on the login page);
+- demo accounts cannot change their email or password or delete themselves;
+- `plantops:reset-demo` wipes the database and reseeds it every night at `DEMO_RESET_AT` (default 03:00, app timezone), so overdue work orders, downtime and due preventive tasks always look current.
+
+The reset command refuses to run when demo mode is off unless you pass `--force`.
 
 ## Tests
 

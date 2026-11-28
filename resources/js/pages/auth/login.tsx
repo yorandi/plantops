@@ -1,4 +1,5 @@
-import { Head, useForm } from '@inertiajs/react';
+import { type SharedData } from '@/types';
+import { Head, useForm, usePage } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
@@ -11,18 +12,25 @@ import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/auth-layout';
 import { t } from '@/lib/i18n';
 
-interface LoginForm {
+type LoginForm = {
     email: string;
     password: string;
     remember: boolean;
-}
+};
 
 interface LoginProps {
     status?: string;
     canResetPassword: boolean;
 }
 
+const demoAccounts = [
+    { role: 'Admin', email: 'admin@plantops.test' },
+    { role: 'Supervisor', email: 'supervisor@plantops.test' },
+    { role: 'Technician', email: 'budi@plantops.test' },
+];
+
 export default function Login({ status, canResetPassword }: LoginProps) {
+    const { demoMode } = usePage<SharedData>().props;
     const { data, setData, post, processing, errors, reset } = useForm<LoginForm>({
         email: '',
         password: '',
@@ -91,12 +99,32 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                     </Button>
                 </div>
 
-                <div className="text-muted-foreground text-center text-sm">
-                    {t("Don't have an account?")}{' '}
-                    <TextLink href={route('register')} tabIndex={5}>
-                        {t('Sign up')}
-                    </TextLink>
-                </div>
+                {demoMode ? (
+                    <div className="space-y-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3 text-sm">
+                        <p className="font-medium">{t('Try a demo account')}</p>
+                        <div className="grid grid-cols-3 gap-2">
+                            {demoAccounts.map((account) => (
+                                <Button
+                                    key={account.email}
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() => setData({ ...data, email: account.email, password: 'password' })}
+                                >
+                                    {t(account.role)}
+                                </Button>
+                            ))}
+                        </div>
+                        <p className="text-muted-foreground text-xs">{t('Data resets every night.')}</p>
+                    </div>
+                ) : (
+                    <div className="text-muted-foreground text-center text-sm">
+                        {t("Don't have an account?")}{' '}
+                        <TextLink href={route('register')} tabIndex={5}>
+                            {t('Sign up')}
+                        </TextLink>
+                    </div>
+                )}
             </form>
 
             {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}

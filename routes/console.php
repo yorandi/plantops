@@ -12,3 +12,9 @@ Schedule::command('plantops:generate-preventive')
     ->hourly()
     ->withoutOverlapping()
     ->onOneServer();
+
+// Public demo (DEMO_MODE=true): start every day with fresh, realistic data.
+Schedule::command('plantops:reset-demo')
+    ->dailyAt(config('plantops.demo_reset_at'))
+    ->when(fn () => config('plantops.demo_mode'))
+    ->onOneServer();

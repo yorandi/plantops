@@ -255,6 +255,8 @@ const id: Record<string, string> = {
     'Remember me': 'Ingat saya',
     'Sign up': 'Daftar',
     "Don't have an account?": 'Belum punya akun?',
+    'Try a demo account': 'Coba akun demo',
+    'Data resets every night.': 'Data direset setiap malam.',
 };
 
 export default id;

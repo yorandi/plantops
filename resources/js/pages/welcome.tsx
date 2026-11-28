@@ -50,7 +50,7 @@ const demoAccounts = [
 ];
 
 export default function Welcome() {
-    const { auth } = usePage<SharedData>().props;
+    const { auth, demoMode } = usePage<SharedData>().props;
 
     return (
         <>
@@ -83,9 +83,11 @@ export default function Welcome() {
                                 <Button variant="ghost" asChild>
                                     <Link href={route('login')}>{t('Log in')}</Link>
                                 </Button>
-                                <Button variant="outline" asChild className="hidden sm:inline-flex">
-                                    <Link href={route('register')}>{t('Register')}</Link>
-                                </Button>
+                                {!demoMode && (
+                                    <Button variant="outline" asChild className="hidden sm:inline-flex">
+                                        <Link href={route('register')}>{t('Register')}</Link>
+                                    </Button>
+                                )}
                             </>
                         )}
                     </nav>
