@@ -21,9 +21,9 @@ class MachineController extends Controller
         $machines = Machine::query()
             ->withCount(['workOrders as open_work_orders_count' => fn ($q) => $q->where('status', '!=', WorkOrderStatus::Done)])
             ->when($filters['search'] ?? null, fn ($q, $search) => $q->where(fn ($q) => $q
-                ->where('code', 'like', "%{$search}%")
-                ->orWhere('name', 'like', "%{$search}%")
-                ->orWhere('location', 'like', "%{$search}%")))
+                ->whereLike('code', "%{$search}%")
+                ->orWhereLike('name', "%{$search}%")
+                ->orWhereLike('location', "%{$search}%")))
             ->when(MachineStatus::tryFrom($filters['status'] ?? ''), fn ($q, $status) => $q->where('status', $status))
             ->orderBy('code')
             ->paginate(15)

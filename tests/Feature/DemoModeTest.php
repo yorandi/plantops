@@ -68,3 +68,20 @@ it('schedules the nightly reset only in demo mode', function () {
     config(['plantops.demo_mode' => true]);
     expect($event->filtersPass(app()))->toBeTrue();
 });
+
+it('seeds an empty demo database once and leaves existing data alone', function () {
+    config(['plantops.demo_mode' => true]);
+
+    $this->artisan('plantops:reset-demo --if-empty')->assertSuccessful();
+    expect(User::count())->toBe(6);
+
+    User::where('email', 'budi@plantops.test')->delete();
+    $this->artisan('plantops:reset-demo --if-empty')->expectsOutputToContain('already present')->assertSuccessful();
+    expect(User::count())->toBe(5);
+});
+
+it('skips the release seed when demo mode is off', function () {
+    $this->artisan('plantops:reset-demo --if-empty')->assertSuccessful();
+
+    expect(User::count())->toBe(0);
+});

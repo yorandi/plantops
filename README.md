@@ -19,7 +19,7 @@ Built as a portfolio project with factories and shipyards in mind (SMT lines, in
 
 ## Stack
 
-Laravel 12 · Inertia 2 · React 19 + TypeScript · Tailwind 4 (Laravel React starter kit) · Pest · SQLite in development, MySQL/Postgres in production (tested on SQLite and MariaDB)
+Laravel 12 · Inertia 2 · React 19 + TypeScript · Tailwind 4 (Laravel React starter kit) · Pest · SQLite in development, Postgres on Heroku in production (tests run on SQLite and Postgres in CI, and were checked on MariaDB)
 
 ## Getting started
 
@@ -56,24 +56,51 @@ php artisan schedule:work                  # run the scheduler locally
 
 In production, add the usual cron entry: `* * * * * php artisan schedule:run`.
 
-## Deploying to Laravel Cloud
+## Deploying to Heroku
 
-The app is ready for [Laravel Cloud](https://cloud.laravel.com) as a public demo.
+The repo is set up for Heroku (`Procfile`, `app.json`). With the GitHub Student Developer Pack's Heroku credit, a Basic dyno (always on) plus Heroku Postgres Essential-0 fits inside the monthly credit.
 
-1. Push this repository to GitHub.
-2. In Laravel Cloud, create an application from the repository and pick the region closest to your users.
-3. Add a database (MySQL or Postgres) and attach it to the environment; Laravel Cloud injects the `DB_*` variables.
-4. Set these environment variables:
+1. **Create the app** from the Heroku dashboard (or `heroku create plantops-demo`) and connect this GitHub repo under *Deploy → GitHub*.
+2. **Buildpacks**, in this order: `heroku/nodejs` (builds the Vite assets), then `heroku/php`.
+
+    ```bash
+    heroku buildpacks:add --index 1 heroku/nodejs
+    heroku buildpacks:add --index 2 heroku/php
+    ```
+
+3. **Add-ons:** Heroku Postgres (`essential-0`) and Heroku Scheduler. Postgres sets `DATABASE_URL`, which the app reads automatically.
+
+    ```bash
+    heroku addons:create heroku-postgresql:essential-0
+    heroku addons:create scheduler:standard
+    ```
+
+4. **Config vars** (*Settings → Reveal Config Vars*). Generate the key locally with `php artisan key:generate --show`.
 
     ```env
+    APP_KEY=base64:...
     APP_NAME=PlantOps
+    APP_ENV=production
+    APP_DEBUG=false
     APP_TIMEZONE=Asia/Jakarta
+    DB_CONNECTION=pgsql
+    LOG_CHANNEL=stderr
+    SESSION_SECURE_COOKIE=true
     DEMO_MODE=true
     ```
 
-5. Keep the default build commands (`composer install --no-dev`, `npm ci`, `npm run build`) and use `php artisan migrate --force` as the deploy command.
-6. Turn on the **scheduler** for the app compute. It runs the hourly preventive generator and, in demo mode, the nightly reset.
-7. After the first deploy, run `php artisan plantops:reset-demo` once from the Commands tab to load the demo data.
+5. **Dyno type:** set `web` to **Basic** so it never sleeps (Eco dynos sleep after 30 minutes idle).
+6. **Deploy** the `main` branch. The release phase runs the migrations and, on the first release, loads the demo data (`plantops:reset-demo --if-empty`). Every dyno boot caches config and routes (`php artisan optimize`).
+7. **Heroku Scheduler** (*Resources → Heroku Scheduler*), add two jobs:
+
+    | Job | Frequency |
+    | --- | --- |
+    | `php artisan plantops:generate-preventive` | Every hour |
+    | `php artisan plantops:reset-demo` | Every day at 20:00 UTC (03:00 WIB) |
+
+    Heroku Scheduler runs these commands directly, so `schedule:run` is not needed there. The same jobs are defined in `routes/console.php` for hosts with a regular cron.
+
+CI runs the test suite on both SQLite and Postgres.
 
 ### Demo mode
 

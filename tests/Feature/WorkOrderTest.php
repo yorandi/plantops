@@ -165,3 +165,16 @@ it('shows a work order with its permissions', function () {
             ->has('workOrder.status_changes', 1)
             ->has('nextStatuses', 1));
 });
+
+it('searches work orders by title regardless of case, or by number', function () {
+    $pump = WorkOrder::factory()->for($this->machine)->create(['title' => 'Hydraulic Pump leak']);
+    WorkOrder::factory()->for($this->machine)->create(['title' => 'Conveyor belt slipping']);
+
+    $this->actingAs($this->technician);
+
+    $this->get('/work-orders?search=pump')
+        ->assertInertia(fn (Assert $page) => $page->has('workOrders.data', 1)->where('workOrders.data.0.id', $pump->id));
+
+    $this->get('/work-orders?search='.$pump->number)
+        ->assertInertia(fn (Assert $page) => $page->has('workOrders.data', 1)->where('workOrders.data.0.id', $pump->id));
+});

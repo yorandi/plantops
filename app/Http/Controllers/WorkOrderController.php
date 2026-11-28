@@ -23,7 +23,8 @@ class WorkOrderController extends Controller
         $workOrders = WorkOrder::query()
             ->with(['machine:id,code,name', 'assignee:id,name'])
             ->when($filters['search'] ?? null, fn ($q, $search) => $q->where(function ($q) use ($search) {
-                $q->where('title', 'like', "%{$search}%");
+                // whereLike is case-insensitive on every driver (ILIKE on Postgres).
+                $q->whereLike('title', "%{$search}%");
 
                 // "WO-00012" or "12" finds work order #12.
                 if (preg_match('/^(?:WO-?)?0*(\d+)$/i', trim($search), $m)) {

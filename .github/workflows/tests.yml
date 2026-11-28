@@ -12,7 +12,29 @@ on:
 
 jobs:
   ci:
+    name: tests (${{ matrix.database }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # sqlite = local development, pgsql = production (Heroku Postgres)
+        database: [sqlite, pgsql]
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: plantops
+          POSTGRES_PASSWORD: plantops
+          POSTGRES_DB: plantops_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U plantops"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     steps:
       - name: Checkout
@@ -23,7 +45,8 @@ jobs:
         with:
           php-version: 8.4
           tools: composer:v2
-          coverage: xdebug
+          extensions: pdo_pgsql, pdo_sqlite
+          coverage: none
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -51,3 +74,21 @@ jobs:
 
       - name: Tests
         run: ./vendor/bin/pest
+        env:
+          DB_CONNECTION: ${{ matrix.database }}
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: ${{ matrix.database == 'pgsql' && 'plantops_test' || ':memory:' }}
+          DB_USERNAME: plantops
+          DB_PASSWORD: plantops
+
+      - name: Migrate and seed demo data
+        if: matrix.database == 'pgsql'
+        run: php artisan migrate:fresh --seed --force && php artisan plantops:generate-preventive
+        env:
+          DB_CONNECTION: pgsql
+          DB_HOST: 127.0.0.1
+          DB_PORT: 5432
+          DB_DATABASE: plantops_test
+          DB_USERNAME: plantops
+          DB_PASSWORD: plantops
