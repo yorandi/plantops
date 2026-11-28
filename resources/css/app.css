@@ -80,7 +80,7 @@
     /* Cool slate neutrals with an industrial teal brand. */
     --background: hsl(210, 40%, 99%);
     --foreground: hsl(222, 47%, 11%);
-    --card: hsl(0, 0%, 100%);
+    --card: hsl(0 0% 100% / 0.55);
     --card-foreground: hsl(222, 47%, 11%);
     --popover: hsl(0, 0%, 100%);
     --popover-foreground: hsl(222, 47%, 11%);
@@ -94,7 +94,7 @@
     --accent-foreground: hsl(186, 85%, 20%);
     --destructive: hsl(0, 72%, 51%);
     --destructive-foreground: hsl(0, 0%, 98%);
-    --border: hsl(214, 32%, 90%);
+    --border: hsl(214 32% 86% / 0.8);
     --input: hsl(214, 32%, 86%);
     --ring: hsl(186, 85%, 35%);
     --chart-1: hsl(12, 76%, 61%);
@@ -103,20 +103,28 @@
     --chart-4: hsl(43, 74%, 66%);
     --chart-5: hsl(27, 87%, 67%);
     --radius: 0.625rem;
-    --sidebar-background: hsl(210, 40%, 96%);
+    --sidebar-background: hsl(0 0% 100% / 0.35);
     --sidebar-foreground: hsl(215, 25%, 27%);
     --sidebar-primary: hsl(186, 85%, 29%);
     --sidebar-primary-foreground: hsl(0, 0%, 100%);
     --sidebar-accent: hsl(186, 60%, 89%);
     --sidebar-accent-foreground: hsl(186, 85%, 18%);
-    --sidebar-border: hsl(214, 32%, 89%);
+    --sidebar-border: hsl(0 0% 100% / 0.6);
+    --glass-border: hsl(0 0% 100% / 0.7);
+    --glass-highlight: hsl(0 0% 100% / 0.65);
+    --glass-shadow: 0 8px 32px -12px hsl(222 47% 30% / 0.18);
+    --app-bg: hsl(210, 40%, 97%);
+    --blob-1: hsl(189 94% 58% / 0.5);
+    --blob-2: hsl(262 90% 72% / 0.45);
+    --blob-3: hsl(168 76% 52% / 0.4);
+    --blob-4: hsl(234 89% 68% / 0.42);
     --sidebar-ring: hsl(186, 85%, 35%);
 }
 
 .dark {
     --background: hsl(222, 47%, 6%);
     --foreground: hsl(210, 40%, 98%);
-    --card: hsl(222, 40%, 9%);
+    --card: hsl(222 40% 14% / 0.45);
     --card-foreground: hsl(210, 40%, 98%);
     --popover: hsl(222, 40%, 9%);
     --popover-foreground: hsl(210, 40%, 98%);
@@ -130,7 +138,7 @@
     --accent-foreground: hsl(186, 80%, 85%);
     --destructive: hsl(0, 72%, 55%);
     --destructive-foreground: hsl(0, 0%, 98%);
-    --border: hsl(217, 30%, 17%);
+    --border: hsl(217 40% 70% / 0.14);
     --input: hsl(217, 30%, 20%);
     --ring: hsl(186, 75%, 50%);
     --chart-1: hsl(220, 70%, 50%);
@@ -138,13 +146,21 @@
     --chart-3: hsl(30, 80%, 55%);
     --chart-4: hsl(280, 65%, 60%);
     --chart-5: hsl(340, 75%, 55%);
-    --sidebar-background: hsl(222, 47%, 8%);
+    --sidebar-background: hsl(222 47% 8% / 0.35);
     --sidebar-foreground: hsl(215, 20%, 78%);
     --sidebar-primary: hsl(186, 75%, 50%);
     --sidebar-primary-foreground: hsl(222, 47%, 8%);
     --sidebar-accent: hsl(186, 45%, 15%);
     --sidebar-accent-foreground: hsl(186, 80%, 85%);
-    --sidebar-border: hsl(217, 30%, 15%);
+    --sidebar-border: hsl(217 40% 70% / 0.12);
+    --glass-border: hsl(210 40% 90% / 0.12);
+    --glass-highlight: hsl(210 40% 98% / 0.08);
+    --glass-shadow: 0 8px 32px -12px hsl(222 80% 2% / 0.6);
+    --app-bg: hsl(224, 50%, 6%);
+    --blob-1: hsl(189 94% 45% / 0.3);
+    --blob-2: hsl(262 90% 60% / 0.3);
+    --blob-3: hsl(168 76% 40% / 0.16);
+    --blob-4: hsl(234 89% 60% / 0.32);
     --sidebar-ring: hsl(186, 75%, 50%);
 }
 
@@ -154,6 +170,29 @@
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply text-foreground;
+        /* Gradient mesh behind every page; glass surfaces sit on top of it. */
+        background-color: var(--app-bg);
+        background-image:
+            radial-gradient(40rem 32rem at 0% 0%, var(--blob-1), transparent 70%),
+            radial-gradient(36rem 30rem at 100% 0%, var(--blob-2), transparent 70%),
+            radial-gradient(38rem 32rem at 0% 100%, var(--blob-3), transparent 70%),
+            radial-gradient(40rem 34rem at 100% 100%, var(--blob-4), transparent 70%),
+            radial-gradient(34rem 26rem at 55% 45%, var(--blob-1), transparent 75%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+}
+
+@layer components {
+    /* Frosted glass surface: translucent fill, blur, light rim and soft shadow. */
+    .glass {
+        background-color: var(--card);
+        border: 1px solid var(--glass-border);
+        box-shadow:
+            inset 0 1px 0 0 var(--glass-highlight),
+            var(--glass-shadow);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
     }
 }

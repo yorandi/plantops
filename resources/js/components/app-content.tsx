@@ -8,7 +8,7 @@ interface AppContentProps extends React.ComponentProps<'div'> {
 export function AppContent({ variant = 'header', children, ...props }: AppContentProps) {
     if (variant === 'sidebar') {
         return (
-            <SidebarInset className="min-w-0" {...props}>
+            <SidebarInset className="min-w-0 border border-[var(--glass-border)] bg-white/10 dark:bg-white/[0.02]" {...props}>
                 {children}
             </SidebarInset>
         );

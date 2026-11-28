@@ -81,9 +81,9 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
                     }
                 />
 
-                <div className="overflow-x-auto rounded-xl border">
+                <div className="glass overflow-x-auto rounded-xl">
                     <table className="w-full text-sm">
-                        <thead className="bg-muted/50 text-muted-foreground text-left">
+                        <thead className="text-muted-foreground border-b border-[var(--glass-border)] bg-white/40 text-left dark:bg-white/5">
                             <tr>
                                 <th className="px-4 py-3 font-medium">{t('Task')}</th>
                                 <th className="px-4 py-3 font-medium">{t('Machine')}</th>
@@ -96,7 +96,10 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
                         </thead>
                         <tbody className="divide-y">
                             {schedules.map((s) => (
-                                <tr key={s.id} className={cn('hover:bg-muted/30', !s.is_active && 'opacity-60')}>
+                                <tr
+                                    key={s.id}
+                                    className={cn('transition-colors hover:bg-white/40 dark:hover:bg-white/5', !s.is_active && 'opacity-60')}
+                                >
                                     <td className="px-4 py-3">
                                         <div className="font-medium">{s.title}</div>
                                         <PriorityBadge priority={s.priority} className="mt-1" />

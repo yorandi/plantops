@@ -120,9 +120,9 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                     </div>
                 </div>
 
-                <div className="overflow-x-auto rounded-xl border">
+                <div className="glass overflow-x-auto rounded-xl">
                     <table className="w-full text-sm">
-                        <thead className="bg-muted/50 text-muted-foreground text-left">
+                        <thead className="text-muted-foreground border-b border-[var(--glass-border)] bg-white/40 text-left dark:bg-white/5">
                             <tr>
                                 <th className="px-4 py-3 font-medium">{t('Work order')}</th>
                                 <th className="px-4 py-3 font-medium">{t('Machine')}</th>
@@ -134,7 +134,7 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                         </thead>
                         <tbody className="divide-y">
                             {workOrders.data.map((wo) => (
-                                <tr key={wo.id} className="hover:bg-muted/30">
+                                <tr key={wo.id} className="transition-colors hover:bg-white/40 dark:hover:bg-white/5">
                                     <td className="px-4 py-3">
                                         <Link href={route('work-orders.show', wo.id)} className="font-medium hover:underline">
                                             {wo.title}

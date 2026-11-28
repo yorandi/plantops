@@ -59,12 +59,12 @@ export default function Welcome() {
                 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
             </Head>
 
-            <div className="bg-background text-foreground relative min-h-screen overflow-hidden">
+            <div className="text-foreground relative min-h-screen overflow-hidden">
                 <div
                     aria-hidden
                     className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[640px] bg-[radial-gradient(60%_50%_at_75%_10%,rgba(6,182,212,0.22),transparent_70%),radial-gradient(45%_45%_at_15%_30%,rgba(99,102,241,0.18),transparent_70%)]"
                 />
-                <header className="relative mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+                <header className="glass sticky top-3 z-30 mx-3 mt-3 flex max-w-6xl items-center justify-between rounded-2xl px-4 py-3 sm:px-6 lg:mx-auto">
                     <Link href={route('home')} className="flex items-center gap-2 font-semibold">
                         <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-md">
                             <AppLogoIcon className="size-5 fill-current" />
@@ -116,7 +116,7 @@ export default function Welcome() {
                                 </Link>
                             </Button>
                             {!auth.user && (
-                                <div className="bg-card/80 max-w-md rounded-lg border p-4 text-sm shadow-sm backdrop-blur">
+                                <div className="glass max-w-md rounded-xl p-4 text-sm">
                                     <p className="mb-2 font-medium">{t('Demo accounts · password “password”')}</p>
                                     <dl className="grid grid-cols-[6rem_1fr] gap-y-1">
                                         {demoAccounts.map(([role, email]) => (
@@ -133,10 +133,10 @@ export default function Welcome() {
                         <ProductPreview />
                     </section>
 
-                    <section className="relative border-t">
+                    <section className="relative border-t border-[var(--glass-border)]">
                         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:grid-cols-2 sm:px-6">
                             {features.map((f) => (
-                                <div key={t(f.title)} className="space-y-2">
+                                <div key={f.title} className="glass space-y-2 rounded-xl p-5 transition-transform hover:-translate-y-0.5">
                                     <IconChip tone={f.tone}>{f.icon}</IconChip>
                                     <h2 className="font-semibold">{t(f.title)}</h2>
                                     <p className="text-muted-foreground text-sm leading-relaxed">{t(f.body)}</p>
@@ -145,12 +145,12 @@ export default function Welcome() {
                         </div>
                     </section>
 
-                    <section className="bg-muted/40 border-t">
+                    <section className="border-t border-[var(--glass-border)]">
                         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
                             <h2 className="mb-8 text-2xl font-semibold tracking-tight">{t('How preventive maintenance works')}</h2>
                             <ol className="grid gap-6 md:grid-cols-3">
                                 {steps.map((s, i) => (
-                                    <li key={t(s.title)} className="bg-background rounded-lg border p-5">
+                                    <li key={s.title} className="glass rounded-xl p-5">
                                         <span className="inline-flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 font-mono text-sm font-semibold text-white">
                                             {i + 1}
                                         </span>
@@ -183,7 +183,7 @@ function ProductPreview() {
     return (
         <div aria-hidden className="relative">
             <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-cyan-500/30 via-teal-400/20 to-indigo-500/30 blur-xl" />
-            <div className="bg-card relative rounded-xl border p-4 shadow-xl sm:p-5">
+            <div className="glass relative rounded-xl p-4 sm:p-5">
                 <div className="mb-4 grid grid-cols-2 gap-3">
                     <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3">
                         <p className="text-xs text-emerald-700 dark:text-emerald-300">{t('Machines running')}</p>

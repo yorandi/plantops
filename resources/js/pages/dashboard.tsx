@@ -304,14 +304,20 @@ function StatCard({
     const body = (
         <Card className={cn('relative h-full overflow-hidden transition-all', href && 'hover:-translate-y-0.5 hover:shadow-md')}>
             <div className={cn('absolute inset-x-0 top-0 h-1 bg-gradient-to-r', accentBars[tone])} />
-            <CardHeader className="flex-row items-start justify-between gap-3 space-y-0 pb-2">
+            <div
+                className={cn(
+                    'pointer-events-none absolute -top-12 -right-12 size-36 rounded-full bg-gradient-to-br opacity-30 blur-2xl',
+                    accentBars[tone],
+                )}
+            />
+            <CardHeader className="relative flex-row items-start justify-between gap-3 space-y-0 pb-2">
                 <div className="space-y-1">
                     <p className="text-muted-foreground text-sm">{label}</p>
                     <CardTitle className="text-3xl font-semibold tabular-nums">{value}</CardTitle>
                 </div>
                 <IconChip tone={tone}>{icon}</IconChip>
             </CardHeader>
-            {footnote && <CardContent className="text-muted-foreground text-xs">{footnote}</CardContent>}
+            {footnote && <CardContent className="text-muted-foreground relative text-xs">{footnote}</CardContent>}
         </Card>
     );
 
