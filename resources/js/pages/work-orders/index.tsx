@@ -81,7 +81,12 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         <form onSubmit={submitSearch} className="relative">
                             <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-                            <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search title or WO-number..." className="pl-9" />
+                            <Input
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                placeholder="Search title or WO-number..."
+                                className="pl-9"
+                            />
                         </form>
                         <SelectField
                             value={filters.status ?? ''}

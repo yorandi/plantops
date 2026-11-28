@@ -43,7 +43,11 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
     const dueCount = schedules.filter((s) => s.is_active && daysUntil(s.next_due_date) <= 0).length;
 
     const generate = () => {
-        router.post(route('preventive-schedules.generate'), {}, { preserveScroll: true, onStart: () => setRunning(true), onFinish: () => setRunning(false) });
+        router.post(
+            route('preventive-schedules.generate'),
+            {},
+            { preserveScroll: true, onStart: () => setRunning(true), onFinish: () => setRunning(false) },
+        );
     };
 
     return (

@@ -53,7 +53,12 @@ export default function MachinesIndex({ machines, filters }: Props) {
                 <div className="flex flex-col gap-3 sm:flex-row">
                     <form onSubmit={submitSearch} className="relative flex-1">
                         <Search className="text-muted-foreground absolute top-1/2 left-3 size-4 -translate-y-1/2" />
-                        <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search code, name or line..." className="pl-9" />
+                        <Input
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                            placeholder="Search code, name or line..."
+                            className="pl-9"
+                        />
                     </form>
                     <SelectField
                         value={filters.status ?? ''}

@@ -22,7 +22,10 @@ export default function WorkOrderEdit({ workOrder, machines, technicians }: Prop
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title={`Edit ${workOrder.number}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
-                <PageHeader title={`Edit ${workOrder.number}`} description="Status is changed from the work order page so every change lands in its history." />
+                <PageHeader
+                    title={`Edit ${workOrder.number}`}
+                    description="Status is changed from the work order page so every change lands in its history."
+                />
                 <WorkOrderForm workOrder={workOrder} machines={machines} technicians={technicians} />
             </div>
         </AppLayout>

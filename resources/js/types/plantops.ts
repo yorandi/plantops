@@ -127,5 +127,5 @@ export const workOrderTypeOptions: Option<WorkOrderType>[] = [
 ];
 
 export function labelFor<T extends string>(options: Option<T>[], value: T | null | undefined): string {
-    return options.find((o) => o.value === value)?.label ?? (value ?? '');
+    return options.find((o) => o.value === value)?.label ?? value ?? '';
 }

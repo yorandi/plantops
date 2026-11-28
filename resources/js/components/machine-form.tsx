@@ -35,26 +35,48 @@ export default function MachineForm({ machine }: { machine?: Machine }) {
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="status">Status</Label>
-                    <SelectField id="status" value={data.status} onChange={(v) => setData('status', v as MachineStatus)} options={machineStatusOptions} />
+                    <SelectField
+                        id="status"
+                        value={data.status}
+                        onChange={(v) => setData('status', v as MachineStatus)}
+                        options={machineStatusOptions}
+                    />
                     <InputError message={errors.status} />
                 </div>
             </div>
 
             <div className="grid gap-2">
                 <Label htmlFor="name">Machine name</Label>
-                <Input id="name" value={data.name} onChange={(e) => setData('name', e.target.value)} placeholder="Vertical Machining Center" required />
+                <Input
+                    id="name"
+                    value={data.name}
+                    onChange={(e) => setData('name', e.target.value)}
+                    placeholder="Vertical Machining Center"
+                    required
+                />
                 <InputError message={errors.name} />
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
                     <Label htmlFor="location">Location / production line</Label>
-                    <Input id="location" value={data.location} onChange={(e) => setData('location', e.target.value)} placeholder="SMT Line 1" required />
+                    <Input
+                        id="location"
+                        value={data.location}
+                        onChange={(e) => setData('location', e.target.value)}
+                        placeholder="SMT Line 1"
+                        required
+                    />
                     <InputError message={errors.location} />
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="manufacturer">Manufacturer</Label>
-                    <Input id="manufacturer" value={data.manufacturer} onChange={(e) => setData('manufacturer', e.target.value)} placeholder="Optional" />
+                    <Input
+                        id="manufacturer"
+                        value={data.manufacturer}
+                        onChange={(e) => setData('manufacturer', e.target.value)}
+                        placeholder="Optional"
+                    />
                     <InputError message={errors.manufacturer} />
                 </div>
             </div>

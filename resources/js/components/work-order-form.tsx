@@ -123,7 +123,13 @@ export default function WorkOrderForm({ workOrder, machines, technicians, defaul
 
             <div className="grid gap-2">
                 <Label htmlFor="notes">Notes</Label>
-                <Textarea id="notes" value={data.notes} onChange={(e) => setData('notes', e.target.value)} placeholder="Spare parts, findings..." rows={3} />
+                <Textarea
+                    id="notes"
+                    value={data.notes}
+                    onChange={(e) => setData('notes', e.target.value)}
+                    placeholder="Spare parts, findings..."
+                    rows={3}
+                />
                 <InputError message={errors.notes} />
             </div>
 

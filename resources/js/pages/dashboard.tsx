@@ -4,7 +4,14 @@ import AppLayout from '@/layouts/app-layout';
 import { formatDate, formatDuration } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem, type SharedData } from '@/types';
-import { type MachineStatus, type PreventiveSchedule, type UserSummary, type WorkOrder, type WorkOrderPriority, type WorkOrderStatus } from '@/types/plantops';
+import {
+    type MachineStatus,
+    type PreventiveSchedule,
+    type UserSummary,
+    type WorkOrder,
+    type WorkOrderPriority,
+    type WorkOrderStatus,
+} from '@/types/plantops';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { AlertTriangle, CalendarClock, CheckCircle2, ClipboardList, Gauge } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
@@ -18,7 +25,14 @@ interface StoppedMachine {
     location: string;
     status: MachineStatus;
     since: string | null;
-    work_order: { id: number; number: string; title: string; status: WorkOrderStatus; priority: WorkOrderPriority; assignee: UserSummary | null } | null;
+    work_order: {
+        id: number;
+        number: string;
+        title: string;
+        status: WorkOrderStatus;
+        priority: WorkOrderPriority;
+        assignee: UserSummary | null;
+    } | null;
 }
 
 interface DowntimeRow {
@@ -60,7 +74,15 @@ function useNow(): number {
     return now;
 }
 
-export default function Dashboard({ stats, stoppedMachines, overdueWorkOrders, downtimeByMachine, totalDowntimeMinutes, upcomingPreventive, windowDays }: Props) {
+export default function Dashboard({
+    stats,
+    stoppedMachines,
+    overdueWorkOrders,
+    downtimeByMachine,
+    totalDowntimeMinutes,
+    upcomingPreventive,
+    windowDays,
+}: Props) {
     const { auth } = usePage<SharedData>().props;
     const now = useNow();
 
@@ -126,9 +148,16 @@ export default function Dashboard({ stats, stoppedMachines, overdueWorkOrders, d
                                                 </div>
                                                 <p className="text-muted-foreground text-xs">{m.location}</p>
                                                 {m.work_order ? (
-                                                    <Link href={route('work-orders.show', m.work_order.id)} className="mt-1 block text-sm hover:underline">
-                                                        <span className="text-muted-foreground font-mono">{m.work_order.number}</span> {m.work_order.title}
-                                                        <span className="text-muted-foreground"> · {m.work_order.assignee?.name ?? 'Unassigned'}</span>
+                                                    <Link
+                                                        href={route('work-orders.show', m.work_order.id)}
+                                                        className="mt-1 block text-sm hover:underline"
+                                                    >
+                                                        <span className="text-muted-foreground font-mono">{m.work_order.number}</span>{' '}
+                                                        {m.work_order.title}
+                                                        <span className="text-muted-foreground">
+                                                            {' '}
+                                                            · {m.work_order.assignee?.name ?? 'Unassigned'}
+                                                        </span>
                                                     </Link>
                                                 ) : (
                                                     <Link
@@ -169,8 +198,8 @@ export default function Dashboard({ stats, stoppedMachines, overdueWorkOrders, d
                                                     {wo.title}
                                                 </Link>
                                                 <p className="text-muted-foreground text-xs">
-                                                    <span className="font-mono">{wo.number}</span> · <span className="font-mono">{wo.machine?.code}</span> ·{' '}
-                                                    {wo.assignee?.name ?? 'Unassigned'}
+                                                    <span className="font-mono">{wo.number}</span> ·{' '}
+                                                    <span className="font-mono">{wo.machine?.code}</span> · {wo.assignee?.name ?? 'Unassigned'}
                                                 </p>
                                                 <div className="mt-1 flex gap-1">
                                                     <PriorityBadge priority={wo.priority} />
@@ -307,7 +336,11 @@ function DowntimeChart({ rows, windowDays }: { rows: DowntimeRow[]; windowDays: 
                                     onMouseEnter={() => setHover(r.machine_id)}
                                     onMouseLeave={() => setHover(null)}
                                 >
-                                    <Link href={route('machines.show', r.machine_id)} className="truncate font-mono text-xs hover:underline" title={r.name}>
+                                    <Link
+                                        href={route('machines.show', r.machine_id)}
+                                        className="truncate font-mono text-xs hover:underline"
+                                        title={r.name}
+                                    >
                                         {r.code}
                                     </Link>
                                     <div className="flex h-3 items-center gap-[2px]" aria-hidden>

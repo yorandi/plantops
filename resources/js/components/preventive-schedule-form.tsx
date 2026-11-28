@@ -67,12 +67,25 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
                     <Label htmlFor="interval_days">Every (days)</Label>
-                    <Input id="interval_days" type="number" min={1} value={data.interval_days} onChange={(e) => setData('interval_days', e.target.value)} required />
+                    <Input
+                        id="interval_days"
+                        type="number"
+                        min={1}
+                        value={data.interval_days}
+                        onChange={(e) => setData('interval_days', e.target.value)}
+                        required
+                    />
                     <InputError message={errors.interval_days} />
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="next_due_date">Next due date</Label>
-                    <Input id="next_due_date" type="date" value={data.next_due_date} onChange={(e) => setData('next_due_date', e.target.value)} required />
+                    <Input
+                        id="next_due_date"
+                        type="date"
+                        value={data.next_due_date}
+                        onChange={(e) => setData('next_due_date', e.target.value)}
+                        required
+                    />
                     <InputError message={errors.next_due_date} />
                 </div>
                 <div className="grid gap-2">
@@ -88,7 +101,12 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="priority">Priority</Label>
-                    <SelectField id="priority" value={data.priority} onChange={(v) => setData('priority', v as WorkOrderPriority)} options={priorityOptions} />
+                    <SelectField
+                        id="priority"
+                        value={data.priority}
+                        onChange={(v) => setData('priority', v as WorkOrderPriority)}
+                        options={priorityOptions}
+                    />
                     <InputError message={errors.priority} />
                 </div>
             </div>

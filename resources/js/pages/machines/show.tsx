@@ -152,7 +152,9 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
                                                     <MachineStatusBadge status={d.type} />
                                                     <span className="text-muted-foreground text-xs">{formatDateTime(d.started_at)}</span>
                                                 </div>
-                                                <span className="tabular-nums">{d.ended_at ? formatDuration(minutes) : `ongoing · ${formatDuration(minutes)}`}</span>
+                                                <span className="tabular-nums">
+                                                    {d.ended_at ? formatDuration(minutes) : `ongoing · ${formatDuration(minutes)}`}
+                                                </span>
                                             </li>
                                         );
                                     })}

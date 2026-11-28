@@ -195,12 +195,22 @@ function StatusPanel({ workOrder, nextStatuses }: Pick<Props, 'workOrder' | 'nex
                     </p>
                     <div className="grid gap-2">
                         <Label htmlFor="status">Move to</Label>
-                        <SelectField id="status" value={data.status} onChange={(v) => setData('status', v as WorkOrderStatus)} options={nextStatuses} />
+                        <SelectField
+                            id="status"
+                            value={data.status}
+                            onChange={(v) => setData('status', v as WorkOrderStatus)}
+                            options={nextStatuses}
+                        />
                         <InputError message={errors.status} />
                     </div>
                     <div className="grid gap-2">
                         <Label htmlFor="note">Comment for the history</Label>
-                        <Input id="note" value={data.note} onChange={(e) => setData('note', e.target.value)} placeholder="e.g. waiting for spare part" />
+                        <Input
+                            id="note"
+                            value={data.note}
+                            onChange={(e) => setData('note', e.target.value)}
+                            placeholder="e.g. waiting for spare part"
+                        />
                         <InputError message={errors.note} />
                     </div>
                     <div className="grid gap-2">
