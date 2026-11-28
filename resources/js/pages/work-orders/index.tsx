@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
 import { priorityOptions, workOrderStatusOptions, type MachineSummary, type Paginated, type WorkOrder } from '@/types/plantops';
 import { Head, Link, router } from '@inertiajs/react';
-import { CalendarClock, Plus, Search, Wrench } from 'lucide-react';
+import { CalendarClock, ClipboardList, Plus, Search, Wrench } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Work orders', href: '/work-orders' }];
@@ -47,6 +47,8 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
             <Head title="Work orders" />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<ClipboardList />}
+                    tone="violet"
                     title="Work orders"
                     description="Corrective and preventive maintenance jobs."
                     actions={

@@ -5,6 +5,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type PreventiveSchedule, type UserSummary } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
+import { CalendarClock } from 'lucide-react';
 
 interface Props {
     schedule: PreventiveSchedule;
@@ -23,6 +24,8 @@ export default function PreventiveScheduleEdit({ schedule, machines, technicians
             <Head title="Edit preventive schedule" />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<CalendarClock />}
+                    tone="indigo"
                     title="Edit preventive schedule"
                     description={schedule.title}
                     actions={

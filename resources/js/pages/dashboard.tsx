@@ -1,4 +1,6 @@
+import IconChip, { type ChipTone } from '@/components/icon-chip';
 import { MachineStatusBadge, PriorityBadge, WorkOrderStatusBadge } from '@/components/status-badge';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate, formatDuration } from '@/lib/format';
@@ -13,7 +15,7 @@ import {
     type WorkOrderStatus,
 } from '@/types/plantops';
 import { Head, Link, usePage } from '@inertiajs/react';
-import { AlertTriangle, CalendarClock, CheckCircle2, ClipboardList, Gauge } from 'lucide-react';
+import { AlertTriangle, BarChart3, CalendarClock, CalendarX2, CheckCircle2, ClipboardList, Gauge, OctagonAlert, Plus } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Dashboard', href: '/dashboard' }];
@@ -90,11 +92,14 @@ export default function Dashboard({
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <div className="flex h-full flex-1 flex-col gap-6 p-4">
+                <WelcomeBanner name={auth.user.name} down={stats.down} overdue={stats.overdueWorkOrders} />
+
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     <StatCard
                         label="Machines running"
                         value={`${stats.running} / ${stats.machines}`}
                         icon={<Gauge />}
+                        tone="emerald"
                         footnote={
                             <span className="flex flex-wrap gap-x-3">
                                 <span>{stats.down} down</span>
@@ -107,12 +112,14 @@ export default function Dashboard({
                         label={`Availability, last ${windowDays} days`}
                         value={stats.availability === null ? '-' : `${stats.availability}%`}
                         icon={<CheckCircle2 />}
+                        tone="teal"
                         footnote={`${formatDuration(totalDowntimeMinutes)} total downtime`}
                     />
                     <StatCard
                         label="Open work orders"
                         value={stats.openWorkOrders}
                         icon={<ClipboardList />}
+                        tone="violet"
                         footnote={auth.user.role === 'technician' ? `${stats.myOpenWorkOrders} assigned to you` : 'Open and in progress'}
                         href={route('work-orders.index', auth.user.role === 'technician' ? { scope: 'mine' } : {})}
                     />
@@ -121,7 +128,7 @@ export default function Dashboard({
                         value={stats.overdueWorkOrders}
                         icon={<AlertTriangle />}
                         footnote="Past due date and not done"
-                        tone={stats.overdueWorkOrders > 0 ? 'critical' : undefined}
+                        tone={stats.overdueWorkOrders > 0 ? 'red' : 'sky'}
                         href={route('work-orders.index', { scope: 'overdue' })}
                     />
                 </div>
@@ -129,7 +136,9 @@ export default function Dashboard({
                 <div className="grid gap-6 xl:grid-cols-2">
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Machines stopped now</CardTitle>
+                            <CardHeading icon={<OctagonAlert />} tone="red">
+                                Machines stopped now
+                            </CardHeading>
                             <CardDescription>Down or under maintenance, with the work order handling it.</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -183,7 +192,9 @@ export default function Dashboard({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Overdue work orders</CardTitle>
+                            <CardHeading icon={<CalendarX2 />} tone="amber">
+                                Overdue work orders
+                            </CardHeading>
                             <CardDescription>Oldest due date first.</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -223,7 +234,9 @@ export default function Dashboard({
 
                     <Card>
                         <CardHeader>
-                            <CardTitle className="text-base">Preventive, next 7 days</CardTitle>
+                            <CardHeading icon={<CalendarClock />} tone="indigo">
+                                Preventive, next 7 days
+                            </CardHeading>
                             <CardDescription>Work orders open automatically on the due date.</CardDescription>
                         </CardHeader>
                         <CardContent>
@@ -258,6 +271,16 @@ export default function Dashboard({
     );
 }
 
+const accentBars: Record<ChipTone, string> = {
+    teal: 'from-cyan-500 to-teal-400',
+    emerald: 'from-emerald-500 to-lime-400',
+    sky: 'from-sky-500 to-cyan-400',
+    violet: 'from-violet-500 to-fuchsia-400',
+    red: 'from-red-500 to-orange-400',
+    amber: 'from-amber-500 to-yellow-400',
+    indigo: 'from-indigo-500 to-sky-400',
+};
+
 function StatCard({
     label,
     value,
@@ -271,16 +294,17 @@ function StatCard({
     icon: ReactNode;
     footnote?: ReactNode;
     href?: string;
-    tone?: 'critical';
+    tone: ChipTone;
 }) {
     const body = (
-        <Card className={cn('h-full transition-colors', href && 'hover:bg-muted/40')}>
-            <CardHeader className="pb-2">
-                <div className="text-muted-foreground flex items-center justify-between text-sm [&_svg]:size-4">
-                    <span>{label}</span>
-                    <span className={cn(tone === 'critical' && 'text-red-600 dark:text-red-400')}>{icon}</span>
+        <Card className={cn('relative h-full overflow-hidden transition-all', href && 'hover:-translate-y-0.5 hover:shadow-md')}>
+            <div className={cn('absolute inset-x-0 top-0 h-1 bg-gradient-to-r', accentBars[tone])} />
+            <CardHeader className="flex-row items-start justify-between gap-3 space-y-0 pb-2">
+                <div className="space-y-1">
+                    <p className="text-muted-foreground text-sm">{label}</p>
+                    <CardTitle className="text-3xl font-semibold tabular-nums">{value}</CardTitle>
                 </div>
-                <CardTitle className="text-3xl font-semibold tabular-nums">{value}</CardTitle>
+                <IconChip tone={tone}>{icon}</IconChip>
             </CardHeader>
             {footnote && <CardContent className="text-muted-foreground text-xs">{footnote}</CardContent>}
         </Card>
@@ -292,6 +316,62 @@ function StatCard({
         </Link>
     ) : (
         body
+    );
+}
+
+function CardHeading({ icon, tone, children }: { icon: ReactNode; tone: ChipTone; children: ReactNode }) {
+    return (
+        <CardTitle className="flex items-center gap-2.5 text-base">
+            <IconChip tone={tone} className="size-8 rounded-md [&_svg]:size-4">
+                {icon}
+            </IconChip>
+            {children}
+        </CardTitle>
+    );
+}
+
+function greeting(): string {
+    const hour = new Date().getHours();
+    if (hour < 11) return 'Good morning';
+    if (hour < 15) return 'Good afternoon';
+    if (hour < 19) return 'Good evening';
+    return 'Good night shift';
+}
+
+function WelcomeBanner({ name, down, overdue }: { name: string; down: number; overdue: number }) {
+    const summary =
+        down === 0 && overdue === 0
+            ? 'Every machine is running and nothing is overdue.'
+            : [down > 0 && `${down} machine${down > 1 ? 's' : ''} down`, overdue > 0 && `${overdue} overdue work order${overdue > 1 ? 's' : ''}`]
+                  .filter(Boolean)
+                  .join(' · ');
+
+    return (
+        <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-cyan-700 via-teal-700 to-indigo-800 p-6 text-white shadow-sm">
+            <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-cyan-300/20 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-20 left-1/3 size-56 rounded-full bg-indigo-400/20 blur-3xl" />
+            <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                    <p className="text-sm text-cyan-100">{greeting()},</p>
+                    <h1 className="text-2xl font-semibold tracking-tight">{name.split(' ')[0]}</h1>
+                    <p className="mt-1 text-sm text-cyan-50/90">{summary}</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                    <Button asChild className="bg-white text-teal-800 hover:bg-cyan-50">
+                        <Link href={route('work-orders.create')}>
+                            <Plus />
+                            Report problem
+                        </Link>
+                    </Button>
+                    <Button asChild variant="outline" className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white">
+                        <Link href={route('preventive-schedules.index')}>
+                            <CalendarClock />
+                            Preventive plan
+                        </Link>
+                    </Button>
+                </div>
+            </div>
+        </div>
     );
 }
 
@@ -312,7 +392,9 @@ function DowntimeChart({ rows, windowDays }: { rows: DowntimeRow[]; windowDays: 
     return (
         <Card className="xl:col-span-2">
             <CardHeader>
-                <CardTitle className="text-base">Downtime per machine, last {windowDays} days</CardTitle>
+                <CardHeading icon={<BarChart3 />} tone="teal">
+                    Downtime per machine, last {windowDays} days
+                </CardHeading>
                 <CardDescription>Top machines by hours stopped.</CardDescription>
             </CardHeader>
             <CardContent>

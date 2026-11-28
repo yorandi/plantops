@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils';
 import { type BreadcrumbItem } from '@/types';
 import { type PreventiveSchedule } from '@/types/plantops';
 import { Head, Link, router } from '@inertiajs/react';
-import { Pencil, Play, Plus } from 'lucide-react';
+import { CalendarClock, Pencil, Play, Plus } from 'lucide-react';
 import { useState } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Preventive maintenance', href: '/preventive-schedules' }];
@@ -55,6 +55,8 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
             <Head title="Preventive maintenance" />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<CalendarClock />}
+                    tone="indigo"
                     title="Preventive maintenance"
                     description="Recurring tasks per machine. The scheduler checks every hour and opens a work order when a task is due."
                     actions={

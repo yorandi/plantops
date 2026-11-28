@@ -1,4 +1,5 @@
 import AppLogoIcon from '@/components/app-logo-icon';
+import IconChip, { type ChipTone } from '@/components/icon-chip';
 import { MachineStatusBadge, PriorityBadge, WorkOrderStatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import { type SharedData } from '@/types';
@@ -6,24 +7,28 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowRight, CalendarClock, ClipboardList, Gauge, ShieldCheck } from 'lucide-react';
 import { type ReactNode } from 'react';
 
-const features: { icon: ReactNode; title: string; body: string }[] = [
+const features: { icon: ReactNode; tone: ChipTone; title: string; body: string }[] = [
     {
         icon: <Gauge />,
+        tone: 'teal',
         title: 'Downtime you can measure',
         body: 'Every machine status change opens or closes a downtime record. Availability and hours lost per machine come from real stops, split into unplanned and planned.',
     },
     {
         icon: <ClipboardList />,
+        tone: 'violet',
         title: 'Work orders with a paper trail',
         body: 'Open → in progress → done, with who changed what and when. Technicians close the job and put the machine back to running in one step.',
     },
     {
         icon: <CalendarClock />,
+        tone: 'indigo',
         title: 'Preventive maintenance on autopilot',
         body: 'Set a task to repeat every N days. The scheduler opens the work order on the due date, assigns the technician and moves the plan forward.',
     },
     {
         icon: <ShieldCheck />,
+        tone: 'amber',
         title: 'Roles that match the shop floor',
         body: 'Admins run the system, supervisors plan the work, technicians report problems and update the jobs assigned to them.',
     },
@@ -51,8 +56,12 @@ export default function Welcome() {
                 <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
             </Head>
 
-            <div className="bg-background text-foreground min-h-screen">
-                <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
+            <div className="bg-background text-foreground relative min-h-screen overflow-hidden">
+                <div
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 top-0 -z-0 h-[640px] bg-[radial-gradient(60%_50%_at_75%_10%,rgba(6,182,212,0.22),transparent_70%),radial-gradient(45%_45%_at_15%_30%,rgba(99,102,241,0.18),transparent_70%)]"
+                />
+                <header className="relative mx-auto flex max-w-6xl items-center justify-between px-4 py-5 sm:px-6">
                     <Link href={route('home')} className="flex items-center gap-2 font-semibold">
                         <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-md">
                             <AppLogoIcon className="size-5 fill-current" />
@@ -77,11 +86,19 @@ export default function Welcome() {
                     </nav>
                 </header>
 
-                <main>
+                <main className="relative">
                     <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-10 pb-20 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
                         <div className="space-y-6">
-                            <p className="text-muted-foreground text-sm font-medium tracking-wide uppercase">Maintenance management</p>
-                            <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">Keep the line running.</h1>
+                            <p className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium tracking-wide text-cyan-800 uppercase dark:text-cyan-300">
+                                <span className="size-1.5 rounded-full bg-emerald-500" />
+                                Maintenance management
+                            </p>
+                            <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+                                Keep the{' '}
+                                <span className="bg-gradient-to-r from-cyan-600 via-teal-500 to-indigo-500 bg-clip-text text-transparent dark:from-cyan-400 dark:via-teal-300 dark:to-indigo-400">
+                                    line running.
+                                </span>
+                            </h1>
                             <p className="text-muted-foreground max-w-xl text-lg text-pretty">
                                 PlantOps tracks every machine on the floor, turns breakdowns into accountable work orders, schedules preventive
                                 maintenance by itself, and shows where downtime is going.
@@ -93,7 +110,7 @@ export default function Welcome() {
                                 </Link>
                             </Button>
                             {!auth.user && (
-                                <div className="max-w-md rounded-lg border p-4 text-sm">
+                                <div className="bg-card/80 max-w-md rounded-lg border p-4 text-sm shadow-sm backdrop-blur">
                                     <p className="mb-2 font-medium">Demo accounts · password “password”</p>
                                     <dl className="grid grid-cols-[6rem_1fr] gap-y-1">
                                         {demoAccounts.map(([role, email]) => (
@@ -110,11 +127,11 @@ export default function Welcome() {
                         <ProductPreview />
                     </section>
 
-                    <section className="border-t">
+                    <section className="relative border-t">
                         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:grid-cols-2 sm:px-6">
                             {features.map((f) => (
                                 <div key={f.title} className="space-y-2">
-                                    <div className="bg-muted flex size-9 items-center justify-center rounded-md [&_svg]:size-5">{f.icon}</div>
+                                    <IconChip tone={f.tone}>{f.icon}</IconChip>
                                     <h2 className="font-semibold">{f.title}</h2>
                                     <p className="text-muted-foreground text-sm leading-relaxed">{f.body}</p>
                                 </div>
@@ -128,8 +145,10 @@ export default function Welcome() {
                             <ol className="grid gap-6 md:grid-cols-3">
                                 {steps.map((s, i) => (
                                     <li key={s.title} className="bg-background rounded-lg border p-5">
-                                        <span className="text-muted-foreground font-mono text-sm">0{i + 1}</span>
-                                        <h3 className="mt-1 font-semibold">{s.title}</h3>
+                                        <span className="inline-flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-500 to-indigo-500 font-mono text-sm font-semibold text-white">
+                                            {i + 1}
+                                        </span>
+                                        <h3 className="mt-3 font-semibold">{s.title}</h3>
                                         <p className="text-muted-foreground mt-1 text-sm">{s.body}</p>
                                     </li>
                                 ))}
@@ -156,41 +175,44 @@ const previewMachines = [
 /** Static illustration of the app, built from the same badges the app uses. */
 function ProductPreview() {
     return (
-        <div aria-hidden className="bg-card rounded-xl border p-4 shadow-sm sm:p-5">
-            <div className="mb-4 grid grid-cols-2 gap-3">
-                <div className="rounded-lg border p-3">
-                    <p className="text-muted-foreground text-xs">Machines running</p>
-                    <p className="text-2xl font-semibold tabular-nums">11 / 14</p>
+        <div aria-hidden className="relative">
+            <div className="absolute -inset-2 rounded-2xl bg-gradient-to-br from-cyan-500/30 via-teal-400/20 to-indigo-500/30 blur-xl" />
+            <div className="bg-card relative rounded-xl border p-4 shadow-xl sm:p-5">
+                <div className="mb-4 grid grid-cols-2 gap-3">
+                    <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3">
+                        <p className="text-xs text-emerald-700 dark:text-emerald-300">Machines running</p>
+                        <p className="text-2xl font-semibold tabular-nums">11 / 14</p>
+                    </div>
+                    <div className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3">
+                        <p className="text-xs text-cyan-700 dark:text-cyan-300">Availability, 30 days</p>
+                        <p className="text-2xl font-semibold tabular-nums">99.2%</p>
+                    </div>
                 </div>
-                <div className="rounded-lg border p-3">
-                    <p className="text-muted-foreground text-xs">Availability, 30 days</p>
-                    <p className="text-2xl font-semibold tabular-nums">99.2%</p>
-                </div>
-            </div>
-            <p className="mb-2 text-sm font-medium">Machines stopped now</p>
-            <ul className="divide-y text-sm">
-                {previewMachines.map((m) => (
-                    <li key={m.code} className="flex items-start justify-between gap-3 py-2.5">
-                        <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-mono font-medium">{m.code}</span>
-                                <span className="text-muted-foreground hidden truncate sm:inline">{m.name}</span>
-                                <MachineStatusBadge status={m.status} />
+                <p className="mb-2 text-sm font-medium">Machines stopped now</p>
+                <ul className="divide-y text-sm">
+                    {previewMachines.map((m) => (
+                        <li key={m.code} className="flex items-start justify-between gap-3 py-2.5">
+                            <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="font-mono font-medium">{m.code}</span>
+                                    <span className="text-muted-foreground hidden truncate sm:inline">{m.name}</span>
+                                    <MachineStatusBadge status={m.status} />
+                                </div>
+                                <p className="text-muted-foreground mt-0.5 truncate text-xs">{m.wo}</p>
                             </div>
-                            <p className="text-muted-foreground mt-0.5 truncate text-xs">{m.wo}</p>
-                        </div>
-                        <span className="shrink-0 font-semibold tabular-nums">{m.time}</span>
-                    </li>
-                ))}
-            </ul>
-            <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border p-3 text-sm">
-                <span className="font-mono text-xs">WO-00016</span>
-                <span className="font-medium">Conveyor & flux cleaning</span>
-                <PriorityBadge priority="medium" />
-                <WorkOrderStatusBadge status="open" />
-                <span className="text-muted-foreground flex items-center gap-1 text-xs">
-                    <CalendarClock className="size-3" /> preventive, every 14 days
-                </span>
+                            <span className="shrink-0 font-semibold tabular-nums">{m.time}</span>
+                        </li>
+                    ))}
+                </ul>
+                <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border p-3 text-sm">
+                    <span className="font-mono text-xs">WO-00016</span>
+                    <span className="font-medium">Conveyor & flux cleaning</span>
+                    <PriorityBadge priority="medium" />
+                    <WorkOrderStatusBadge status="open" />
+                    <span className="text-muted-foreground flex items-center gap-1 text-xs">
+                        <CalendarClock className="size-3" /> preventive, every 14 days
+                    </span>
+                </div>
             </div>
         </div>
     );

@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { type Machine } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
+import { Factory } from 'lucide-react';
 
 export default function MachineEdit({ machine }: { machine: Machine }) {
     const breadcrumbs: BreadcrumbItem[] = [
@@ -17,6 +18,8 @@ export default function MachineEdit({ machine }: { machine: Machine }) {
             <Head title={`Edit ${machine.code}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<Factory />}
+                    tone="teal"
                     title={`Edit ${machine.code}`}
                     description="Changing the status to Down or Maintenance starts a downtime record; back to Running closes it."
                 />

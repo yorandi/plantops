@@ -8,7 +8,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem, type SharedData } from '@/types';
 import { machineStatusOptions, type Machine, type Paginated } from '@/types/plantops';
 import { Head, Link, router, usePage } from '@inertiajs/react';
-import { Plus, Search } from 'lucide-react';
+import { Factory, Plus, Search } from 'lucide-react';
 import { FormEventHandler, useState } from 'react';
 
 const breadcrumbs: BreadcrumbItem[] = [{ title: 'Machines', href: '/machines' }];
@@ -36,6 +36,8 @@ export default function MachinesIndex({ machines, filters }: Props) {
             <Head title="Machines" />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<Factory />}
+                    tone="teal"
                     title="Machines"
                     description="Every asset on the shop floor with its current status."
                     actions={

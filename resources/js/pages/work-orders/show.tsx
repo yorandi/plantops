@@ -13,7 +13,7 @@ import { formatDate, formatDateTime } from '@/lib/format';
 import { type BreadcrumbItem } from '@/types';
 import { labelFor, machineStatusOptions, workOrderStatusOptions, type Option, type WorkOrder, type WorkOrderStatus } from '@/types/plantops';
 import { Head, Link, useForm } from '@inertiajs/react';
-import { Pencil } from 'lucide-react';
+import { CalendarClock, Pencil, Wrench } from 'lucide-react';
 import { FormEventHandler, type ReactNode } from 'react';
 
 interface Props {
@@ -33,6 +33,8 @@ export default function WorkOrderShow({ workOrder, nextStatuses, can }: Props) {
             <Head title={`${workOrder.number} ${workOrder.title}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={workOrder.type === 'preventive' ? <CalendarClock /> : <Wrench />}
+                    tone="violet"
                     title={workOrder.title}
                     description={
                         <span className="flex flex-wrap items-center gap-2">

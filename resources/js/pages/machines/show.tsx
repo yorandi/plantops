@@ -8,7 +8,7 @@ import { formatDate, formatDateTime, formatDuration } from '@/lib/format';
 import { type BreadcrumbItem } from '@/types';
 import { type Machine, type MachineDowntime, type PreventiveSchedule, type WorkOrder } from '@/types/plantops';
 import { Head, Link } from '@inertiajs/react';
-import { Pencil, Plus } from 'lucide-react';
+import { Factory, Pencil, Plus } from 'lucide-react';
 
 interface Props {
     machine: Machine;
@@ -33,6 +33,8 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
             <Head title={`${machine.code} ${machine.name}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<Factory />}
+                    tone={machine.status === 'running' ? 'emerald' : machine.status === 'down' ? 'red' : 'amber'}
                     title={
                         <span className="flex flex-wrap items-center gap-3">
                             <span className="font-mono">{machine.code}</span>

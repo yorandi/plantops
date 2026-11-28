@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type UserSummary } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
+import { ClipboardList } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Work orders', href: '/work-orders' },
@@ -21,7 +22,12 @@ export default function WorkOrderCreate({ machines, technicians, defaults }: Pro
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="New work order" />
             <div className="flex flex-1 flex-col gap-6 p-4">
-                <PageHeader title="New work order" description="Report a breakdown or plan maintenance work on a machine." />
+                <PageHeader
+                    icon={<ClipboardList />}
+                    tone="violet"
+                    title="New work order"
+                    description="Report a breakdown or plan maintenance work on a machine."
+                />
                 <WorkOrderForm machines={machines} technicians={technicians} defaultMachineId={defaults.machine_id} />
             </div>
         </AppLayout>

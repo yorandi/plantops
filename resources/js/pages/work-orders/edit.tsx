@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type UserSummary, type WorkOrder } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
+import { ClipboardList } from 'lucide-react';
 
 interface Props {
     workOrder: WorkOrder;
@@ -23,6 +24,8 @@ export default function WorkOrderEdit({ workOrder, machines, technicians }: Prop
             <Head title={`Edit ${workOrder.number}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<ClipboardList />}
+                    tone="violet"
                     title={`Edit ${workOrder.number}`}
                     description="Status is changed from the work order page so every change lands in its history."
                 />

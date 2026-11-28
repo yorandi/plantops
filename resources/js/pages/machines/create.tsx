@@ -3,6 +3,7 @@ import PageHeader from '@/components/page-header';
 import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/react';
+import { Factory } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Machines', href: '/machines' },
@@ -14,7 +15,12 @@ export default function MachineCreate() {
         <AppLayout breadcrumbs={breadcrumbs}>
             <Head title="Add machine" />
             <div className="flex flex-1 flex-col gap-6 p-4">
-                <PageHeader title="Add machine" description="Register a machine or asset so work orders and schedules can be tracked against it." />
+                <PageHeader
+                    icon={<Factory />}
+                    tone="teal"
+                    title="Add machine"
+                    description="Register a machine or asset so work orders and schedules can be tracked against it."
+                />
                 <MachineForm />
             </div>
         </AppLayout>

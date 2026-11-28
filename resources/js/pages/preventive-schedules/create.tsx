@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type BreadcrumbItem } from '@/types';
 import { type MachineSummary, type UserSummary } from '@/types/plantops';
 import { Head } from '@inertiajs/react';
+import { CalendarClock } from 'lucide-react';
 
 const breadcrumbs: BreadcrumbItem[] = [
     { title: 'Preventive maintenance', href: '/preventive-schedules' },
@@ -22,6 +23,8 @@ export default function PreventiveScheduleCreate({ machines, technicians, defaul
             <Head title="Add preventive schedule" />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    icon={<CalendarClock />}
+                    tone="indigo"
                     title="Add preventive schedule"
                     description="A work order is created automatically on the due date, then the next due date moves forward by the interval."
                 />
