@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\MachineController;
+use App\Http\Controllers\PreventiveScheduleController;
 use App\Http\Controllers\WorkOrderController;
 use App\Http\Controllers\WorkOrderStatusController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,9 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('machines', MachineController::class);
     Route::resource('work-orders', WorkOrderController::class);
     Route::patch('work-orders/{work_order}/status', WorkOrderStatusController::class)->name('work-orders.status');
+
+    Route::post('preventive-schedules/generate', [PreventiveScheduleController::class, 'generate'])->name('preventive-schedules.generate');
+    Route::resource('preventive-schedules', PreventiveScheduleController::class)->except('show');
 });
 
 require __DIR__.'/settings.php';
