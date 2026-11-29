@@ -56,6 +56,7 @@ export default function PreventiveSchedulesIndex({ schedules, can }: Props) {
             <Head title={t('Preventive maintenance')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="preventive"
                     icon={<CalendarClock />}
                     tone="indigo"
                     title={t('Preventive maintenance')}

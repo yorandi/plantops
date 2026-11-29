@@ -1,3 +1,4 @@
+import HelpTip from '@/components/help-tip';
 import InputError from '@/components/input-error';
 import SelectField from '@/components/select-field';
 import { Button } from '@/components/ui/button';
@@ -73,7 +74,10 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
 
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                    <Label htmlFor="interval_days">{t('Every (days)')}</Label>
+                    <Label htmlFor="interval_days" className="flex items-center gap-1.5">
+                        {t('Every (days)')}
+                        <HelpTip topic="interval" />
+                    </Label>
                     <Input
                         id="interval_days"
                         type="number"
@@ -85,7 +89,10 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
                     <InputError message={errors.interval_days} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="next_due_date">{t('Next due date')}</Label>
+                    <Label htmlFor="next_due_date" className="flex items-center gap-1.5">
+                        {t('Next due date')}
+                        <HelpTip topic="nextDueDate" />
+                    </Label>
                     <Input
                         id="next_due_date"
                         type="date"
@@ -107,7 +114,10 @@ export default function PreventiveScheduleForm({ schedule, machines, technicians
                     <InputError message={errors.assigned_to} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="priority">{t('Priority')}</Label>
+                    <Label htmlFor="priority" className="flex items-center gap-1.5">
+                        {t('Priority')}
+                        <HelpTip topic="priority" />
+                    </Label>
                     <SelectField
                         id="priority"
                         value={data.priority}

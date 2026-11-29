@@ -257,6 +257,77 @@ const id: Record<string, string> = {
     "Don't have an account?": 'Belum punya akun?',
     'Try a demo account': 'Coba akun demo',
     'Data resets every night.': 'Data direset setiap malam.',
+
+    // Help popovers (lib/help.ts)
+    'Help: :topic': 'Bantuan: :topic',
+    'About the dashboard': 'Tentang dasbor',
+    'A live overview of the plant; the numbers update on every visit.': 'Gambaran kondisi pabrik; angkanya diperbarui setiap kali halaman dibuka.',
+    'Availability is the share of time machines were running over the last 30 days.':
+        'Availability adalah persentase waktu mesin beroperasi selama 30 hari terakhir.',
+    'Click a stat card to open the matching list.': 'Klik kartu statistik untuk membuka daftar terkait.',
+    'Machine statuses': 'Status mesin',
+    'Running: producing normally.': 'Beroperasi: produksi berjalan normal.',
+    'Down: stopped by a breakdown (unplanned downtime).': 'Mati: berhenti karena kerusakan (downtime tak terencana).',
+    'Maintenance: stopped on purpose for service (planned downtime).': 'Maintenance: sengaja dihentikan untuk servis (downtime terencana).',
+    'Changing the status starts or ends a downtime record automatically.': 'Mengubah status otomatis memulai atau mengakhiri catatan downtime.',
+    'About this machine': 'Tentang mesin ini',
+    'Availability is 100% minus the time stopped in the last 30 days.': 'Availability adalah 100% dikurangi waktu berhenti dalam 30 hari terakhir.',
+    'Report problem opens a corrective work order for this machine.': 'Lapor kerusakan membuka work order korektif untuk mesin ini.',
+    'Only supervisors and admins can edit machines; only admins can delete them.':
+        'Hanya supervisor dan admin yang bisa mengubah mesin; hanya admin yang bisa menghapusnya.',
+    'About work orders': 'Tentang work order',
+    'Corrective: fixing a breakdown. Preventive: planned routine maintenance.':
+        'Korektif: memperbaiki kerusakan. Preventif: maintenance rutin terencana.',
+    'Status flow: Open → In progress → Done.': 'Alur status: Open → Dikerjakan → Selesai.',
+    'Use the tabs to see jobs assigned to you or jobs past their due date.':
+        'Pakai tab untuk melihat pekerjaan yang ditugaskan ke kamu atau yang lewat tenggat.',
+    'Search by title or by number, e.g. WO-00012.': 'Cari berdasarkan judul atau nomor, mis. WO-00012.',
+    'Writing a good work order': 'Menulis work order yang baik',
+    'Use a short title that names the symptom, e.g. "Hydraulic oil leak at main pump".':
+        'Gunakan judul singkat yang menyebut gejalanya, mis. "Kebocoran oli hidrolik di pompa utama".',
+    'In the description, note what happened, alarms shown and when it started.':
+        'Di deskripsi, tulis apa yang terjadi, alarm yang muncul, dan kapan mulainya.',
+    'Assign a technician now or leave it for the supervisor.': 'Tugaskan teknisi sekarang atau biarkan supervisor yang menentukan.',
+    'Each schedule repeats one task every N days for one machine.': 'Setiap jadwal mengulang satu tugas setiap N hari untuk satu mesin.',
+    'The scheduler checks every hour and opens a work order on the due date.':
+        'Scheduler mengecek setiap jam dan membuka work order pada tanggal jatuh tempo.',
+    'No duplicate is created while the previous work order is still open.': 'Tidak ada duplikat selama work order sebelumnya masih terbuka.',
+    'Supervisors can run it by hand with the Generate button.': 'Supervisor bisa menjalankannya manual lewat tombol Buat work order.',
+    'Every machine that is Down or in Maintenance right now.': 'Semua mesin yang sedang Mati atau Maintenance saat ini.',
+    'The timer counts from the moment its status changed.': 'Waktunya dihitung sejak statusnya berubah.',
+    'If no work order is handling it, create one from here.': 'Kalau belum ada work order yang menangani, buat dari sini.',
+    'Work orders past their due date that are not Done yet.': 'Work order yang lewat tenggat dan belum Selesai.',
+    'The oldest due date is on top, so the most urgent comes first.': 'Tenggat paling lama ada di atas, jadi yang paling mendesak tampil duluan.',
+    'Reading the downtime chart': 'Cara membaca grafik downtime',
+    'Red: unplanned downtime (machine Down). Blue: planned downtime (Maintenance).':
+        'Merah: downtime tak terencana (mesin Mati). Biru: downtime terencana (Maintenance).',
+    'Downtime is recorded automatically whenever a machine status changes.': 'Downtime tercatat otomatis setiap kali status mesin berubah.',
+    'Hover a bar to see the hours and the number of stops.': 'Arahkan kursor ke batang untuk melihat jam dan jumlah henti.',
+    'Preventive tasks this week': 'Tugas preventif minggu ini',
+    'Preventive tasks due within the next 7 days.': 'Tugas preventif yang jatuh tempo dalam 7 hari ke depan.',
+    'A work order opens automatically on each due date.': 'Work order terbuka otomatis di setiap tanggal jatuh tempo.',
+    'Updating the status': 'Mengubah status',
+    'Only the assigned technician or a supervisor can change the status.': 'Hanya teknisi yang ditugaskan atau supervisor yang bisa mengubah status.',
+    'It moves one step at a time: Open → In progress → Done, or one step back.':
+        'Status pindah satu langkah: Open → Dikerjakan → Selesai, atau mundur satu langkah.',
+    'The comment is saved in the status history.': 'Komentar disimpan di riwayat status.',
+    'Update the machine status in the same step, e.g. back to Running when the repair is done.':
+        'Ubah status mesin sekaligus, mis. kembali ke Beroperasi saat perbaikan selesai.',
+    'Every status change with who made it and when.': 'Setiap perubahan status, lengkap dengan siapa dan kapan.',
+    'The history cannot be edited, so it works as an audit trail.': 'Riwayat tidak bisa diubah, jadi berfungsi sebagai jejak audit.',
+    'The unique code on the machine label, e.g. CNC-01.': 'Kode unik di label mesin, mis. CNC-01.',
+    'Letters, numbers and dashes only; it is saved in capitals.': 'Hanya huruf, angka, dan tanda hubung; disimpan dalam huruf kapital.',
+    'Choosing a priority': 'Memilih prioritas',
+    'Critical: safety risk or the line is stopped.': 'Kritis: ada risiko keselamatan atau line berhenti.',
+    'High: affects output, fix today.': 'Tinggi: memengaruhi output, perbaiki hari ini.',
+    'Medium: fix within a few days.': 'Sedang: perbaiki dalam beberapa hari.',
+    'Low: fix when there is time.': 'Rendah: perbaiki saat ada waktu.',
+    'Days between each preventive task, e.g. 7 for weekly or 30 for monthly.':
+        'Jumlah hari antar tugas preventif, mis. 7 untuk mingguan atau 30 untuk bulanan.',
+    'The day the next work order opens.': 'Tanggal work order berikutnya terbuka.',
+    'After that it moves forward by the interval automatically.': 'Setelah itu otomatis maju sesuai interval.',
+    'Optional. Change it together with the work order, e.g. Down while repairing and Running when done.':
+        'Opsional. Ubah bersamaan dengan work order, mis. Mati saat diperbaiki dan Beroperasi saat selesai.',
 };
 
 export default id;

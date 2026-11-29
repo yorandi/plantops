@@ -1,4 +1,5 @@
 import ConfirmDelete from '@/components/confirm-delete';
+import HelpTip from '@/components/help-tip';
 import InputError from '@/components/input-error';
 import PageHeader from '@/components/page-header';
 import SelectField from '@/components/select-field';
@@ -123,7 +124,10 @@ export default function WorkOrderShow({ workOrder, nextStatuses, can }: Props) {
 
                         <Card>
                             <CardHeader>
-                                <CardTitle className="text-base">{t('Status history')}</CardTitle>
+                                <CardTitle className="flex items-center gap-1.5 text-base">
+                                    {t('Status history')}
+                                    <HelpTip topic="statusHistory" />
+                                </CardTitle>
                             </CardHeader>
                             <CardContent>
                                 <ol className="relative space-y-5 border-l pl-5">
@@ -157,7 +161,10 @@ export default function WorkOrderShow({ workOrder, nextStatuses, can }: Props) {
                     ) : (
                         <Card className="h-fit">
                             <CardHeader>
-                                <CardTitle className="text-base">{t('Update status')}</CardTitle>
+                                <CardTitle className="flex items-center gap-1.5 text-base">
+                                    {t('Update status')}
+                                    <HelpTip topic="statusUpdate" />
+                                </CardTitle>
                             </CardHeader>
                             <CardContent className="text-muted-foreground text-sm">
                                 {t('Only the assigned technician or a supervisor can change the status of this work order.')}
@@ -198,7 +205,10 @@ function StatusPanel({ workOrder, nextStatuses }: Pick<Props, 'workOrder' | 'nex
     return (
         <Card className="h-fit">
             <CardHeader>
-                <CardTitle className="text-base">{t('Update status')}</CardTitle>
+                <CardTitle className="flex items-center gap-1.5 text-base">
+                    {t('Update status')}
+                    <HelpTip topic="statusUpdate" />
+                </CardTitle>
             </CardHeader>
             <CardContent>
                 <form onSubmit={submit} className="space-y-4">
@@ -231,7 +241,10 @@ function StatusPanel({ workOrder, nextStatuses }: Pick<Props, 'workOrder' | 'nex
                         <InputError message={errors.notes} />
                     </div>
                     <div className="grid gap-2">
-                        <Label htmlFor="machine_status">{t('Machine status')}</Label>
+                        <Label htmlFor="machine_status" className="flex items-center gap-1.5">
+                            {t('Machine status')}
+                            <HelpTip topic="machineStatusField" />
+                        </Label>
                         <SelectField
                             id="machine_status"
                             value={data.machine_status}

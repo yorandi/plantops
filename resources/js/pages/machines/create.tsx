@@ -17,6 +17,7 @@ export default function MachineCreate() {
             <Head title={t('Add machine')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="machines"
                     icon={<Factory />}
                     tone="teal"
                     title={t('Add machine')}

@@ -24,6 +24,7 @@ export default function WorkOrderCreate({ machines, technicians, defaults }: Pro
             <Head title={t('New work order')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="workOrderForm"
                     icon={<ClipboardList />}
                     tone="violet"
                     title={t('New work order')}

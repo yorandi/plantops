@@ -1,9 +1,11 @@
+import HelpTip from '@/components/help-tip';
 import IconChip, { type ChipTone } from '@/components/icon-chip';
 import { MachineStatusBadge, PriorityBadge, WorkOrderStatusBadge } from '@/components/status-badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import AppLayout from '@/layouts/app-layout';
 import { formatDate, formatDuration } from '@/lib/format';
+import { type HelpTopic } from '@/lib/help';
 import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { type BreadcrumbItem, type SharedData } from '@/types';
@@ -141,7 +143,7 @@ export default function Dashboard({
                 <div className="grid gap-6 xl:grid-cols-2">
                     <Card>
                         <CardHeader>
-                            <CardHeading icon={<OctagonAlert />} tone="red">
+                            <CardHeading icon={<OctagonAlert />} tone="red" help="stoppedMachines">
                                 {t('Machines stopped now')}
                             </CardHeading>
                             <CardDescription>{t('Down or under maintenance, with the work order handling it.')}</CardDescription>
@@ -197,7 +199,7 @@ export default function Dashboard({
 
                     <Card>
                         <CardHeader>
-                            <CardHeading icon={<CalendarX2 />} tone="amber">
+                            <CardHeading icon={<CalendarX2 />} tone="amber" help="overdueWorkOrders">
                                 {t('Overdue work orders')}
                             </CardHeading>
                             <CardDescription>{t('Oldest due date first.')}</CardDescription>
@@ -239,7 +241,7 @@ export default function Dashboard({
 
                     <Card>
                         <CardHeader>
-                            <CardHeading icon={<CalendarClock />} tone="indigo">
+                            <CardHeading icon={<CalendarClock />} tone="indigo" help="upcomingPreventive">
                                 {t('Preventive, next 7 days')}
                             </CardHeading>
                             <CardDescription>{t('Work orders open automatically on the due date.')}</CardDescription>
@@ -330,13 +332,14 @@ function StatCard({
     );
 }
 
-function CardHeading({ icon, tone, children }: { icon: ReactNode; tone: ChipTone; children: ReactNode }) {
+function CardHeading({ icon, tone, children, help }: { icon: ReactNode; tone: ChipTone; children: ReactNode; help?: HelpTopic }) {
     return (
         <CardTitle className="flex items-center gap-2.5 text-base">
             <IconChip tone={tone} className="size-8 rounded-md [&_svg]:size-4">
                 {icon}
             </IconChip>
             {children}
+            {help && <HelpTip topic={help} />}
         </CardTitle>
     );
 }
@@ -366,7 +369,10 @@ function WelcomeBanner({ name, down, overdue }: { name: string; down: number; ov
             <div className="pointer-events-none absolute -bottom-20 left-1/3 size-56 rounded-full bg-indigo-400/20 blur-3xl" />
             <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <p className="text-sm text-cyan-100">{greeting()},</p>
+                    <p className="flex items-center gap-1.5 text-sm text-cyan-100">
+                        {greeting()},
+                        <HelpTip topic="dashboard" className="text-cyan-100 hover:text-white" />
+                    </p>
                     <h1 className="text-2xl font-semibold tracking-tight">{name.split(' ')[0]}</h1>
                     <p className="mt-1 text-sm text-cyan-50/90">{summary}</p>
                 </div>
@@ -406,7 +412,7 @@ function DowntimeChart({ rows, windowDays }: { rows: DowntimeRow[]; windowDays: 
     return (
         <Card className="xl:col-span-2">
             <CardHeader>
-                <CardHeading icon={<BarChart3 />} tone="teal">
+                <CardHeading icon={<BarChart3 />} tone="teal" help="downtimeChart">
                     {t('Downtime per machine, last :days days', { days: windowDays })}
                 </CardHeading>
                 <CardDescription>{t('Top machines by hours stopped.')}</CardDescription>

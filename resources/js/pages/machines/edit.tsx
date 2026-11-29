@@ -19,6 +19,7 @@ export default function MachineEdit({ machine }: { machine: Machine }) {
             <Head title={`Edit ${machine.code}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="machines"
                     icon={<Factory />}
                     tone="teal"
                     title={`Edit ${machine.code}`}

@@ -37,6 +37,7 @@ export default function MachinesIndex({ machines, filters }: Props) {
             <Head title={t('Machines')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="machines"
                     icon={<Factory />}
                     tone="teal"
                     title={t('Machines')}

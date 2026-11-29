@@ -1,3 +1,4 @@
+import HelpTip from '@/components/help-tip';
 import InputError from '@/components/input-error';
 import SelectField from '@/components/select-field';
 import { Button } from '@/components/ui/button';
@@ -30,7 +31,10 @@ export default function MachineForm({ machine }: { machine?: Machine }) {
         <form onSubmit={submit} className="max-w-2xl space-y-6">
             <div className="grid gap-6 sm:grid-cols-2">
                 <div className="grid gap-2">
-                    <Label htmlFor="code">{t('Asset code')}</Label>
+                    <Label htmlFor="code" className="flex items-center gap-1.5">
+                        {t('Asset code')}
+                        <HelpTip topic="assetCode" />
+                    </Label>
                     <Input
                         id="code"
                         value={data.code}

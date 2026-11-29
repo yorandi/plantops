@@ -56,6 +56,7 @@ export default function WorkOrdersIndex({ workOrders, filters, machines }: Props
             <Head title={t('Work orders')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="workOrders"
                     icon={<ClipboardList />}
                     tone="violet"
                     title={t('Work orders')}

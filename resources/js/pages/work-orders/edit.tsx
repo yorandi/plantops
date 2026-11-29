@@ -25,6 +25,7 @@ export default function WorkOrderEdit({ workOrder, machines, technicians }: Prop
             <Head title={`Edit ${workOrder.number}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="workOrderForm"
                     icon={<ClipboardList />}
                     tone="violet"
                     title={`Edit ${workOrder.number}`}

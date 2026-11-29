@@ -24,6 +24,7 @@ export default function PreventiveScheduleCreate({ machines, technicians, defaul
             <Head title={t('Add preventive schedule')} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="preventive"
                     icon={<CalendarClock />}
                     tone="indigo"
                     title={t('Add preventive schedule')}

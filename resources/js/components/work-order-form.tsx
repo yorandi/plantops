@@ -1,3 +1,4 @@
+import HelpTip from '@/components/help-tip';
 import InputError from '@/components/input-error';
 import SelectField from '@/components/select-field';
 import { Button } from '@/components/ui/button';
@@ -95,7 +96,10 @@ export default function WorkOrderForm({ workOrder, machines, technicians, defaul
                     <InputError message={errors.type} />
                 </div>
                 <div className="grid gap-2">
-                    <Label htmlFor="priority">{t('Priority')}</Label>
+                    <Label htmlFor="priority" className="flex items-center gap-1.5">
+                        {t('Priority')}
+                        <HelpTip topic="priority" />
+                    </Label>
                     <SelectField
                         id="priority"
                         value={data.priority}

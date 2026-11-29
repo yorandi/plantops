@@ -34,6 +34,7 @@ export default function MachineShow({ machine, openWorkOrders, recentWorkOrders,
             <Head title={`${machine.code} ${machine.name}`} />
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <PageHeader
+                    help="machineDetail"
                     icon={<Factory />}
                     tone={machine.status === 'running' ? 'emerald' : machine.status === 'down' ? 'red' : 'amber'}
                     title={
